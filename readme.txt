@@ -1,20 +1,37 @@
-=== Rate Star Review - AJAX Reviews for Content, with Star Ratings ===
-Contributors: videowhisper, VideoWhisper.com
+=== Rate Star Review Vote - AJAX Reviews, Votes, Star Ratings ===
+Contributors: videowhisper
 Author: VideoWhisper.com
 Author URI: https://videowhisper.com
 Plugin Name: Rate Star Review
-Plugin URI: https://videochat-scripts.com/star-rate-review-plugin-review-content-with-star-ratings/
+Plugin URI: https://fanspaysite.com/
 Donate link: https://videowhisper.com/?p=Invest
-Tags: rate, star, review, ajax, plugin, post, custom post, ratings
-Requires at least: 2.7
-Tested up to: 5.8
-Stable tag: 1.3.10
+Tags: rate, star, review, vote, ajax
+Requires at least: 5.1
+Tested up to: 6.9
+Stable tag: 1.6.5
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Enable site members to rate any type of content. Multiple ratings and reviews for content (including custom post types).
+Boost engagement with AJAX-driven star ratings, reviews, vote buttons for content.
+
+Includes a bundled runtime subset of Fomantic UI 2.9.4 component assets for frontend styling and rating behavior. Fomantic UI is MIT licensed; see scripts/semantic/LICENSE.md in the plugin package.
+
 
 == Description ==
 
-Enable site members to rate any type of content. Multiple ratings and reviews for content (including custom post types).
+Enhance your WordPress site with the Rate Star Review plugin, enabling users to leave star ratings and detailed reviews for any type of content. This robust plugin supports multiple rating dimensions per post, vote buttons, AJAX updates for seamless user experience, and integrates customizable review types by content. Ideal for content creators aiming to improve interaction and obtain feedback, it also features integration options for monetizing votes, making it perfect for contests and premium content strategies.
+
+=  Benefits = 
+* Flexible Review System: Allow users to rate, vote, review any type of content including posts, pages, and custom post types.
+* AJAX Functionality: Reviews, ratings, votes (likes) update dynamically without page reloads, offering a smooth user experience.
+* Customizable Star Ratings: Choose from various scales (e.g., 3, 5, 10 stars) to suit different review contexts.
+* Multiple Content Dimensions: Support for reviewing multiple aspects of a single item, such as different features or performance metrics.
+* Monetization of Reviews: Integrate with the MicroPayments Plugin to enable paid votes (likes), adding a revenue stream.
+* Comprehensive Shortcodes: Easily embed review forms and ratings on any page using customizable shortcodes.
+* Live Updates: Review lists and average ratings update live on the page as users submit their feedback.
+* Category-Specific Ratings: Manage and display ratings by category for targeted insights and contest management.
+* Enhanced User Engagement: Encourage community interaction by allowing users to express their opinions and participate in reviews.
+* Skin in the Game: Monetize user participation in contests and premium content by requiring paid votes.
 
 = Key Features = 
 * Star Ratings, Review Title and Text Content
@@ -28,6 +45,20 @@ Enable site members to rate any type of content. Multiple ratings and reviews fo
 * Updates and can display average rating per post (meta)
 * Custom maximum stars (ex: 3, 5, 10 stars)
 * Configure post types to include reviews for (post, page)
+* Vote and vote count per post, for specific categories (i.e. for contests like Top Summer Videos)
+* Integrates APF Optimizer for speed and resources on AJAX requests: Filter plugins allowed to run on specific pages
+* Integrates with [MicroPayments](https://wordpress.org/plugins/paid-membership/ "MicroPayments/FansPaysite – Paid Author Subscriptions, Digital Assets, Downloads, Membership") Plugin to support paid votes on selected categories, introduce skin in the game for contests and premium content
+* Bundles only the Fomantic UI runtime subset used by this plugin, including required font assets
+* Privacy setting to optionally show recent voter display names in frontend vote metadata; disabled by default
+* Review moderation setting to save reviews as pending and approve them from the Reviews admin section
+* Optional review role allowlist to restrict review writing to specific WordPress roles, in addition to user capability to read content
+
+= Dependencies =
+* WordPress bundled jQuery for frontend AJAX and rating initialization
+* Optional: [MicroPayments](https://wordpress.org/plugins/paid-membership/ "MicroPayments/FansPaysite – Paid Author Subscriptions, Digital Assets, Downloads, Membership") for paid voting flows
+
+= Third-Party Libraries =
+* Fomantic UI 2.9.4 component subset, MIT License, bundled locally in scripts/semantic/
 
 = Recommended for use with these solutions =
 * [Paid VideoChat](https://paidvideochat.com/ "Paid VideoChat - HTML5 Pay Per Minute Turnkey Site")
@@ -79,9 +110,27 @@ Then list all reviews for all parts, [videowhisper_reviews post_id="1"] or just 
 
 == Changelog ==
 
+= 1.6.5 =
+* Security: prevent arbitrary post updates through review AJAX requests by limiting updates to the current user's review in the same review context
+* Security: add nonce validation to review and vote AJAX mutations
+* Security/privacy: store new vote identities by user ID and only show voter display names when explicitly enabled in settings
+* Moderation: add optional review moderation workflow with pending review status and review management under the plugin admin menu
+* Access control: add optional role allowlist for review writing while leaving blank as allow-all for logged-in users
+* Maintenance: escape remaining frontend category/review output and reduce bundled Fomantic UI assets to the runtime subset used by the plugin
+
+= 1.6 =
+* Integrates APF Optimizer for speed and resources on AJAX requests: Filter plugins allowed to run on specific pages
+
+= 1.5 = 
+* Integrates with [MicroPayments Plugin](https://wordpress.org/plugins/paid-membership/ "MicroPayments – Paid Author Subscriptions, Digital Assets, Downloads, Membership") to support paid votes on selected categories
+
+= 1.4 = 
+* Content vote with [videowhisper_vote post_id=""] shortcoded (can automatically show on content pages)
+
 = 1.3 =
 * Rate and display ratings by category (if enabled)
 * Support for special characters
+* PHP 8 support
 
 = 1.2 =
 * Calculate and save average rating per post.
