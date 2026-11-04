@@ -3,13 +3,14 @@
 Plugin Name: Rate Star Review Vote - AJAX Reviews, Votes, Star Ratings
 Plugin URI: https://videowhisper.com 
 Description: <strong>Rate Star Review Vote - AJAX Reviews, Votes, Star Ratings</strong>: Multiple ratings and reviews for content (including custom post types) using AJAX. <a href='https://consult.videowhisper.com?topic=Rate-Star-Review'>Contact Us</a> | <a href='https://wordpress.org/support/plugin/rate-star-review/reviews/#new-post'>Review Plugin</a> 
-Version: 1.6.5
+Version: 1.6.10
 Author: VideoWhisper.com
 Author URI: https://videowhisper.com/
 Contributors: videowhisper, VideoWhisper.com
 Text Domain: rate-star-review
 Domain Path: /languages/
-Requires PHP: 7.4
+Requires at least: 6.9
+Requires PHP: 8.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 */
@@ -19,6 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 if (!class_exists("VWrateStarReview"))
 {
 	class VWrateStarReview {
+		const APF_VERSION = '2023.08.27c';
 
 		public function __construct()
 		{
@@ -389,6 +391,52 @@ if (!class_exists("VWrateStarReview"))
 
 		}
 
+		/**
+		 * Queues a shortcode's startup code after an in-footer dependency.
+		 *
+		 * Shortcodes render after wp_head(), so attaching their code to jquery
+		 * (which is normally printed in the document head) silently drops it.
+		 *
+		 * @param string $script JavaScript source.
+		 * @return bool
+		 */
+		static function enqueueFrontendScript($script)
+		{
+			return wp_add_inline_script('fomantic-rating', $script, 'after');
+		}
+
+		/** Interface suffixes are JavaScript identifiers as well as HTML IDs. */
+		static function frontend_id($value)
+		{
+			return is_scalar($value) ? preg_replace('/[^A-Za-z0-9_]/', '_', (string) $value) : '';
+		}
+
+		/** Reject compound fields before WordPress string helpers or numeric casts. */
+		static function frontend_scalar_fields($fields)
+		{
+			foreach ($fields as $value) {
+				if (!is_scalar($value)) return false;
+			}
+			return true;
+		}
+
+		/** HTTP query values must be strings; authorization and sanitization follow. */
+		static function frontend_request_fields_valid($fields)
+		{
+			foreach ($fields as $field) {
+				// phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Shape check only; endpoint checks and sanitization follow.
+				if (isset($_GET[$field]) && !is_string($_GET[$field])) return false;
+			}
+			return true;
+		}
+
+		/** Encode data as JavaScript literals, then escape the whole HTML handler. */
+		static function frontend_review_handler($id, $message, $form)
+		{
+			$flags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT;
+			return esc_attr('loadContent' . self::frontend_id($id) . '(' . wp_json_encode('<div class="ui active inline text large loader">' . esc_html($message) . '...</div>', $flags) . ',formVars(' . wp_json_encode($form, $flags) . '))');
+		}
+
 static function reviewCard($post, $rating_max = 5, $contentType = true)
 {
 					$rating_max = intval($rating_max);
@@ -452,6 +500,27 @@ static function reviewCard($post, $rating_max = 5, $contentType = true)
 		static function reviews_nonce_action($content_type, $content_id, $post_id, $id)
 		{
 			return 'vwrsr_reviews_' . md5(sanitize_key($content_type) . '|' . intval($content_id) . '|' . intval($post_id) . '|' . sanitize_key($id));
+		}
+
+		/**
+		 * Builds a public front-end AJAX URL.
+		 *
+		 * Some security plugins intentionally rewrite admin_url() to a private
+		 * administration path. Pass admin-ajax.php as the admin_url() path so those
+		 * plugins can preserve this public WordPress endpoint.
+		 *
+		 * @param string $action AJAX action.
+		 * @param array  $args   Query arguments.
+		 * @return string
+		 */
+		static function frontend_ajax_url($action, $args = array())
+		{
+			$args = array_merge(array('action' => sanitize_key($action)), (array) $args);
+			if (!self::frontend_scalar_fields($args)) return '';
+			// add_query_arg() does not encode newly supplied values itself.
+			$args = array_map(static function($value) { return rawurlencode((string) $value); }, $args);
+
+			return add_query_arg($args, admin_url('admin-ajax.php'));
 		}
 
 		static function get_user_review($user_id, $content_id, $content_type, $post_id, $review_post_type)
@@ -590,12 +659,13 @@ static function reviewCard($post, $rating_max = 5, $contentType = true)
 						'id' => '', //unique id (to identify when using multiple)
 					), $atts, 'videowhisper_vote');
 
+					if (!self::frontend_scalar_fields($atts)) return '';
 					$atts = array_map('esc_attr', $atts);
 
 					$post_id = intval($atts['post_id']);
 					if (!$post_id) if (is_single()) $post_id = get_the_ID(); //current post if not set
 
-					$id = sanitize_file_name( $atts['id'] );
+					$id = self::frontend_id( $atts['id'] );
 					if (!$id) $id = 'v' . $post_id . 'r' . wp_rand(1000,9999);
 
 					$voteCategories = self::categoryIDs($options['voting_categories'] ?? '');
@@ -612,32 +682,35 @@ static function reviewCard($post, $rating_max = 5, $contentType = true)
 
 					if (!$vote) return ''; //not enabled for this category
 
-					$ajaxurl = admin_url() . 'admin-ajax.php?action=vwrsr_vote&post_id=' . $post_id . '&id=' . urlencode($id) . '&_wpnonce=' . wp_create_nonce(self::vote_nonce_action($post_id));
+					$ajaxurl = self::frontend_ajax_url('vwrsr_vote', array(
+						'post_id'  => $post_id,
+						'id'       => $id,
+						'_wpnonce' => wp_create_nonce(self::vote_nonce_action($post_id)),
+					));
 
 			VWrateStarReview::enqueueScripts(array(
 				'styles' => array('button', 'label', 'loader'),
-				'scripts' => array(),
+				'scripts' => array('rating'),
 			));
 
 			$loadingMessage = '<div class="ui active inline text tiny loader">...</div>';
 
-			$htmlCode  = '<script>';
-			$htmlCode .= 'var aurl' . esc_js( $id ) . ' = ' . wp_json_encode( $ajaxurl ) . ';';
-			$htmlCode .= 'var loader' . esc_js( $id ) . ';';
-			$htmlCode .= 'function loadVotes' . esc_js( $id ) . '(message = "", vars = "") {';
-			$htmlCode .= 'if (message && message.length > 0) { jQuery("#videowhisperVote' . esc_js( $id ) . '").html(message); }';
-			$htmlCode .= 'if (loader' . esc_js( $id ) . ') loader' . esc_js( $id ) . '.abort();';
-			$htmlCode .= 'loader' . esc_js( $id ) . ' = jQuery.ajax({';
-			$htmlCode .= 'url: aurl' . esc_js( $id ) . ',';
-			$htmlCode .= 'data: "interfaceid=' . esc_js( $id ) . '" + vars,';
-			$htmlCode .= 'success: function(data) {';
-			$htmlCode .= 'jQuery("#videowhisperVote' . esc_js( $id ) . '").html(data);';
-			$htmlCode .= '}';
-			$htmlCode .= '});';
-			$htmlCode .= '}';
-			$htmlCode .= 'jQuery(document).ready(function(){ loadVotes' . esc_js( $id ) . '(); });';
-			$htmlCode .= '</script>';
-			$htmlCode .= '<span id="videowhisperVote' . esc_attr( $id ) . '" class="videowhisperVote">' . $loadingMessage . '</span>';
+			$script  = 'var aurl' . esc_js( $id ) . ' = ' . wp_json_encode( $ajaxurl, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) . ';';
+			$script .= 'var loader' . esc_js( $id ) . ';';
+			$script .= 'function loadVotes' . esc_js( $id ) . '(message = "", vars = "") {';
+			$script .= 'if (message && message.length > 0) { jQuery("#videowhisperVote' . esc_js( $id ) . '").html(message); }';
+			$script .= 'if (loader' . esc_js( $id ) . ') loader' . esc_js( $id ) . '.abort();';
+			$script .= 'loader' . esc_js( $id ) . ' = jQuery.ajax({';
+			$script .= 'url: aurl' . esc_js( $id ) . ',';
+			$script .= 'data: "interfaceid=' . esc_js( $id ) . '" + vars,';
+			$script .= 'success: function(data) {';
+			$script .= 'jQuery("#videowhisperVote' . esc_js( $id ) . '").html(data);';
+			$script .= '}';
+			$script .= '});';
+			$script .= '}';
+			$script .= 'jQuery(function(){ loadVotes' . esc_js( $id ) . '(); });';
+			self::enqueueFrontendScript( $script );
+			$htmlCode = '<span id="videowhisperVote' . esc_attr( $id ) . '" class="videowhisperVote">' . $loadingMessage . '</span>';
 
 			return $htmlCode;
 					
@@ -651,7 +724,10 @@ static function reviewCard($post, $rating_max = 5, $contentType = true)
 	
 				$options = VWrateStarReview::getOptions();
 
-				$id = sanitize_file_name(wp_unslash($_GET['id'] ?? '')); //used in JS function naming, may be used in file form caching
+				if (!self::frontend_request_fields_valid(array('id', 'post_id', 'vote', '_wpnonce'))) {
+					wp_die(esc_html__('Invalid vote request.', 'rate-star-review'), '', array('response' => 400));
+				}
+				$id = self::frontend_id(wp_unslash($_GET['id'] ?? ''));
 				$post_id = intval($_GET['post_id'] ?? 0);
 				$vote = intval($_GET['vote'] ?? 0);
 		
@@ -789,6 +865,7 @@ static function reviewCard($post, $rating_max = 5, $contentType = true)
 					'rating_max' => $options['rating_max'], //maximum rating
 				), $atts, 'videowhisper_review_featured');
 
+				if (!self::frontend_scalar_fields($atts)) return '';
 				$atts = array_map('esc_attr', $atts);
 
 				$post_id = intval($atts['post_id']);
@@ -835,6 +912,7 @@ static function reviewCard($post, $rating_max = 5, $contentType = true)
 					'category' => '',
 				), $atts, 'videowhisper_rating');
 			
+				if (!self::frontend_scalar_fields($atts)) return '';
 				$atts = array_map('esc_attr', $atts);
 
 
@@ -855,9 +933,7 @@ static function reviewCard($post, $rating_max = 5, $contentType = true)
 				$htmlCode .= '<label>' . number_format($rating * $max, 2) . '/' . $max . '</label> <div class="ui yellow huge star rating readonly" data-rating="' . round($rating * $max) . '" data-max-rating="' . $max . '"></div>';
 			else $htmlCode .= 'No rating, yet!';
 
-			$htmlCode .= '<script>
-	jQuery(document).ready(function(){ 	jQuery(\'.ui.rating.readonly\').rating(\'disable\'); });
-</script>';
+			wp_add_inline_script( 'fomantic-rating', 'jQuery(function(){ jQuery(\'.ui.rating.readonly\').rating(\'disable\'); });' );
 
 			return $htmlCode;
 
@@ -879,6 +955,7 @@ static function reviewCard($post, $rating_max = 5, $contentType = true)
 					'category' => '',
 				), $atts, 'videowhisper_rating');
 
+			if (!self::frontend_scalar_fields($atts)) return '';
 			$atts = array_map('esc_attr', $atts);
 
 			if ($atts['rating_max'] <= 0) return 'Invalid rating_max!';
@@ -932,18 +1009,27 @@ static function reviewCard($post, $rating_max = 5, $contentType = true)
 					'id' => '' //id of review form
 				), $atts, 'videowhisper_review');
 
+			if (!self::frontend_scalar_fields($atts)) return '';
 			$atts = array_map('esc_attr', $atts);
 
 			if (!$atts['id']) $id = 'Review';
-			else $id = 'Review' . sanitize_file_name( $atts['id'] );
+			else $id = 'Review' . self::frontend_id( $atts['id'] );
 
 			if (!$atts['update_id']) $updateid = 'Reviews';
-			else $updateid = 'Reviews' . $atts['id'];
+			else $updateid = 'Reviews' . self::frontend_id( $atts['id'] );
 
 			if (!$atts['content_id']) return 'No content_id!';
 			if (!$atts['rating_max']) return 'Invalid rating_max!';
 
-			$ajaxurl = admin_url() . 'admin-ajax.php?action=vwrsr_review&content_id=' . urlencode($atts['content_id']) . '&content_type=' . urlencode($atts['content_type']) . '&post_id=' . urlencode($atts['post_id']) . '&rating_max=' . urlencode($atts['rating_max']) . '&id=' . urlencode($id). '&uid=' . urlencode($updateid) . '&_wpnonce=' . wp_create_nonce(self::review_nonce_action($atts['content_type'], $atts['content_id'], $atts['post_id']));
+			$ajaxurl = self::frontend_ajax_url('vwrsr_review', array(
+				'content_id'   => $atts['content_id'],
+				'content_type' => $atts['content_type'],
+				'post_id'      => $atts['post_id'],
+				'rating_max'   => $atts['rating_max'],
+				'id'           => $id,
+				'uid'          => $updateid,
+				'_wpnonce'     => wp_create_nonce(self::review_nonce_action($atts['content_type'], $atts['content_id'], $atts['post_id'])),
+			));
 
 			$review_style_components = array('segment', 'form', 'input', 'button', 'loader', 'rating');
 			if ($options['category_select'])
@@ -956,26 +1042,25 @@ static function reviewCard($post, $rating_max = 5, $contentType = true)
 				'scripts' => array('rating'),
 			));
 
-			$loadingMessage = '<div class="ui active inline text large loader">' . __('Review Form','rate-star-review') . '...</div>';
+			$loadingMessage = '<div class="ui active inline text large loader">' . esc_html__('Review Form','rate-star-review') . '...</div>';
 
-			$htmlCode  = '<script>';
-			$htmlCode .= 'var aurl' . esc_js( $id ) . ' = ' . wp_json_encode( $ajaxurl ) . ';';
-			$htmlCode .= 'var loader' . esc_js( $id ) . ';';
-			$htmlCode .= 'function loadContent' . esc_js( $id ) . '(message = "", vars = "") {';
-			$htmlCode .= 'if (message && message.length > 0) { jQuery("#videowhisperContainer' . esc_js( $id ) . '").html(message); }';
-			$htmlCode .= 'if (loader' . esc_js( $id ) . ') loader' . esc_js( $id ) . '.abort();';
-			$htmlCode .= 'loader' . esc_js( $id ) . ' = jQuery.ajax({';
-			$htmlCode .= 'url: aurl' . esc_js( $id ) . ',';
-			$htmlCode .= 'data: "interfaceid=' . esc_js( $id ) . '" + vars,';
-			$htmlCode .= 'success: function(data) {';
-			$htmlCode .= 'jQuery("#videowhisperContainer' . esc_js( $id ) . '").html(data);';
-			$htmlCode .= 'jQuery(".ui.rating.active").rating();';
-			$htmlCode .= '}';
-			$htmlCode .= '});';
-			$htmlCode .= '}';
-			$htmlCode .= 'jQuery(document).ready(function(){ loadContent' . esc_js( $id ) . '(); });';
-			$htmlCode .= '</script>';
-			$htmlCode .= '<div id="videowhisperContainer' . esc_attr( $id ) . '" class="videowhisperContainer ui segment">' . $loadingMessage . '</div>';
+			$script  = 'var aurl' . esc_js( $id ) . ' = ' . wp_json_encode( $ajaxurl, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) . ';';
+			$script .= 'var loader' . esc_js( $id ) . ';';
+			$script .= 'function loadContent' . esc_js( $id ) . '(message = "", vars = "") {';
+			$script .= 'if (message && message.length > 0) { jQuery("#videowhisperContainer' . esc_js( $id ) . '").html(message); }';
+			$script .= 'if (loader' . esc_js( $id ) . ') loader' . esc_js( $id ) . '.abort();';
+			$script .= 'loader' . esc_js( $id ) . ' = jQuery.ajax({';
+			$script .= 'url: aurl' . esc_js( $id ) . ',';
+			$script .= 'data: "interfaceid=' . esc_js( $id ) . '" + vars,';
+			$script .= 'success: function(data) {';
+			$script .= 'jQuery("#videowhisperContainer' . esc_js( $id ) . '").html(data);';
+			$script .= 'jQuery(".ui.rating.active").rating();';
+			$script .= '}';
+			$script .= '});';
+			$script .= '}';
+			$script .= 'jQuery(function(){ loadContent' . esc_js( $id ) . '(); });';
+			self::enqueueFrontendScript( $script );
+			$htmlCode = '<div id="videowhisperContainer' . esc_attr( $id ) . '" class="videowhisperContainer ui segment">' . $loadingMessage . '</div>';
 
 
 			return $htmlCode;
@@ -987,8 +1072,11 @@ static function reviewCard($post, $rating_max = 5, $contentType = true)
 			$options = VWrateStarReview::getOptions();
 			$status_message = '';
 
-			$id =  sanitize_file_name(wp_unslash($_GET['id'] ?? '')); //used in JS function naming, may be used in file form caching
-			$uid = sanitize_file_name(wp_unslash($_GET['uid'] ?? '')); //update $id
+			if (!self::frontend_request_fields_valid(array('id', 'uid', 'content_type', 'content_id', 'post_id', 'rating_max', 'form', '_wpnonce', 'title', 'content', 'rating', 'rating_id', 'category'))) {
+				wp_die(esc_html__('Invalid review request.', 'rate-star-review'), '', array('response' => 400));
+			}
+			$id = self::frontend_id(wp_unslash($_GET['id'] ?? ''));
+			$uid = self::frontend_id(wp_unslash($_GET['uid'] ?? ''));
 
 
 			//output clean (clear 0)
@@ -1092,9 +1180,9 @@ static function reviewCard($post, $rating_max = 5, $contentType = true)
 
 				if ($post_id) VWrateStarReview::updatePostRating($post_id);
 
-				$loadingMessage = '<div class="ui active inline text large loader">' . __('Updating Reviews','rate-star-review') . '...</div>';
+				$loadingMessage = '<div class="ui active inline text large loader">' . esc_html__('Updating Reviews','rate-star-review') . '...</div>';
 
-				echo '<script>if (typeof loadContent' . esc_js( $uid ) . ' === "function") { loadContent' . esc_js( $uid ) . '(' . wp_json_encode( $loadingMessage ) . '); }</script>';
+				echo '<script>if (typeof loadContent' . esc_js( $uid ) . ' === "function") { loadContent' . esc_js( $uid ) . '(' . wp_json_encode( $loadingMessage, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) . '); }</script>';
 			}
 
 			//check if already reviewed
@@ -1165,7 +1253,7 @@ static function reviewCard($post, $rating_max = 5, $contentType = true)
 
 					echo '<div class="field"><label>' . esc_html__( 'Title', 'rate-star-review' ) . '</label><input type="text" id="reviewTitle" value="' . esc_attr( $post->post_title ) . '"></div>';
 					echo '<div class="field"><label>' . esc_html__( 'Review', 'rate-star-review' ) . '</label><textarea id="reviewContent" rows="2">' . esc_textarea( $post->post_content ) . '</textarea></div>';
-					echo '<button class="ui button" type="submit" onclick="loadContent' . esc_js( $id ) . '(\'<div class=\\\'ui active inline text large loader\\\'>' . esc_js( __( 'Updating Review', 'rate-star-review' ) ) . '...</div>\', formVars(\'&form=update&rating_id=' . absint( $post->ID ) . '\'))">' . esc_html__( 'Update Review', 'rate-star-review' ) . '</button></div>';
+					echo '<button class="ui button" type="submit" onclick="' . self::frontend_review_handler($id, __( 'Updating Review', 'rate-star-review' ), '&form=update&rating_id=' . absint($post->ID)) . '">' . esc_html__( 'Update Review', 'rate-star-review' ) . '</button></div>';
 				}
 			else //add my review
 				{
@@ -1185,7 +1273,7 @@ static function reviewCard($post, $rating_max = 5, $contentType = true)
 
 				echo '<div class="field"><label>' . esc_html__( 'Title', 'rate-star-review' ) . '</label><input type="text" placeholder="' . esc_attr__( 'Review Heading', 'rate-star-review' ) . '" id="reviewTitle" value=""></div>';
 				echo '<div class="field"><label>' . esc_html__( 'Review', 'rate-star-review' ) . '</label><textarea id="reviewContent" rows="2"></textarea></div>';
-				echo '<button class="ui button" type="submit" onclick="loadContent' . esc_js( $id ) . '(\'<div class=\\\'ui active inline text large loader\\\'>' . esc_js( __( 'Saving Review', 'rate-star-review' ) ) . '...</div>\', formVars(\'&form=insert\'))">' . esc_html__( 'Add Review', 'rate-star-review' ) . '</button></div>';
+				echo '<button class="ui button" type="submit" onclick="' . self::frontend_review_handler($id, __( 'Saving Review', 'rate-star-review' ), '&form=insert') . '">' . esc_html__( 'Add Review', 'rate-star-review' ) . '</button></div>';
 			}
 
 
@@ -1223,15 +1311,23 @@ static function reviewCard($post, $rating_max = 5, $contentType = true)
 					'id' => ''
 				), $atts, 'videowhisper_reviews');
 
+			if (!self::frontend_scalar_fields($atts)) return '';
 			$atts = array_map('esc_attr', $atts);
-			$atts['id'] = trim(sanitize_text_field($atts['id']));
+			$atts['id'] = self::frontend_id(trim(sanitize_text_field($atts['id'])));
 
 			if (!$atts['id']) $id = 'Reviews';
 			else $id = 'Reviews' . $atts['id'];
 
 			if (!$atts['content_id'] && !$atts['post_id']) return 'At least one required: content_id or post_id!';
 
-			$ajaxurl = admin_url() . 'admin-ajax.php?action=vwrsr_reviews&content_id=' . urlencode($atts['content_id']) . '&content_type=' . urlencode($atts['content_type']) . '&post_id=' . urlencode($atts['post_id']) . '&show_average=' . urlencode($atts['show_average']) . '&id=' . urlencode($id) . '&_wpnonce=' . wp_create_nonce(self::reviews_nonce_action($atts['content_type'], $atts['content_id'], $atts['post_id'], $id));
+			$ajaxurl = self::frontend_ajax_url('vwrsr_reviews', array(
+				'content_id'   => $atts['content_id'],
+				'content_type' => $atts['content_type'],
+				'post_id'      => $atts['post_id'],
+				'show_average' => $atts['show_average'],
+				'id'           => $id,
+				'_wpnonce'     => wp_create_nonce(self::reviews_nonce_action($atts['content_type'], $atts['content_id'], $atts['post_id'], $id)),
+			));
 
 
 			VWrateStarReview::enqueueScripts(array(
@@ -1239,26 +1335,25 @@ static function reviewCard($post, $rating_max = 5, $contentType = true)
 				'scripts' => array('rating'),
 			));
 
-			$loadingMessage = '<div class="ui active inline text large loader">' . __('Loading Reviews','rate-star-review') . '...</div>';
+			$loadingMessage = '<div class="ui active inline text large loader">' . esc_html__('Loading Reviews','rate-star-review') . '...</div>';
 
-			$htmlCode  = '<script>';
-			$htmlCode .= 'var aurl' . esc_js( $id ) . ' = ' . wp_json_encode( $ajaxurl ) . ';';
-			$htmlCode .= 'var loader' . esc_js( $id ) . ';';
-			$htmlCode .= 'function loadContent' . esc_js( $id ) . '(message = "", vars = "") {';
-			$htmlCode .= 'if (message && message.length > 0) { jQuery("#videowhisperContainer' . esc_js( $id ) . '").html(message); }';
-			$htmlCode .= 'if (loader' . esc_js( $id ) . ') loader' . esc_js( $id ) . '.abort();';
-			$htmlCode .= 'loader' . esc_js( $id ) . ' = jQuery.ajax({';
-			$htmlCode .= 'url: aurl' . esc_js( $id ) . ',';
-			$htmlCode .= 'data: "interfaceid=' . esc_js( $id ) . '" + vars,';
-			$htmlCode .= 'success: function(data) {';
-			$htmlCode .= 'jQuery("#videowhisperContainer' . esc_js( $id ) . '").html(data);';
-			$htmlCode .= 'jQuery(".ui.rating.readonly").rating("disable");';
-			$htmlCode .= '}';
-			$htmlCode .= '});';
-			$htmlCode .= '}';
-			$htmlCode .= 'jQuery(document).ready(function(){ loadContent' . esc_js( $id ) . '(); });';
-			$htmlCode .= '</script>';
-			$htmlCode .= '<div id="videowhisperContainer' . esc_attr( $id ) . '" class="videowhisperContainer ui container">' . $loadingMessage . '</div>';
+			$script  = 'var aurl' . esc_js( $id ) . ' = ' . wp_json_encode( $ajaxurl, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) . ';';
+			$script .= 'var loader' . esc_js( $id ) . ';';
+			$script .= 'function loadContent' . esc_js( $id ) . '(message = "", vars = "") {';
+			$script .= 'if (message && message.length > 0) { jQuery("#videowhisperContainer' . esc_js( $id ) . '").html(message); }';
+			$script .= 'if (loader' . esc_js( $id ) . ') loader' . esc_js( $id ) . '.abort();';
+			$script .= 'loader' . esc_js( $id ) . ' = jQuery.ajax({';
+			$script .= 'url: aurl' . esc_js( $id ) . ',';
+			$script .= 'data: "interfaceid=' . esc_js( $id ) . '" + vars,';
+			$script .= 'success: function(data) {';
+			$script .= 'jQuery("#videowhisperContainer' . esc_js( $id ) . '").html(data);';
+			$script .= 'jQuery(".ui.rating.readonly").rating("disable");';
+			$script .= '}';
+			$script .= '});';
+			$script .= '}';
+			$script .= 'jQuery(function(){ loadContent' . esc_js( $id ) . '(); });';
+			self::enqueueFrontendScript( $script );
+			$htmlCode = '<div id="videowhisperContainer' . esc_attr( $id ) . '" class="videowhisperContainer ui container">' . $loadingMessage . '</div>';
 
 			return $htmlCode;
 
@@ -1268,7 +1363,10 @@ static function reviewCard($post, $rating_max = 5, $contentType = true)
 		{
 			$options = VWrateStarReview::getOptions();
 
-			$id = sanitize_file_name(wp_unslash($_GET['id'] ?? '')); //used in JS function naming, may be used in file form caching
+			if (!self::frontend_request_fields_valid(array('id', 'post_id', 'show_average', 'content_type', 'content_id', '_wpnonce'))) {
+				wp_die(esc_html__('Invalid reviews request.', 'rate-star-review'), '', array('response' => 400));
+			}
+			$id = self::frontend_id(wp_unslash($_GET['id'] ?? ''));
 
 			//output clean (clear 0)
 			ob_clean();
@@ -1588,7 +1686,8 @@ static function reviewCard($post, $rating_max = 5, $contentType = true)
 
 			add_menu_page('Rate Star Review', 'Rate Star Review', 'manage_options', 'rate-star-review', array('VWrateStarReview', 'optionsPage'), 'dashicons-star-half',83);
 			add_submenu_page("rate-star-review", "Settings", "Settings", 'manage_options', "rate-star-review", array('VWrateStarReview', 'optionsPage'));
-			add_submenu_page( 'rate-star-review', 'APF Optimizer', 'APF Optimizer', 'manage_options', 'rate-star-review-apf', array( 'VWrateStarReview', 'adminAPF' ) );
+			$apf_page = add_submenu_page( 'rate-star-review', 'APF Optimizer', 'APF Optimizer', 'manage_options', 'rate-star-review-apf', array( 'VWrateStarReview', 'adminAPF' ) );
+			if ($apf_page) add_action('load-' . $apf_page, array('VWrateStarReview', 'apf_request_guard'));
 			add_submenu_page("rate-star-review", "Documentation", "Documentation", 'manage_options', "rate-star-review-doc", array('VWrateStarReview', 'docsPage'));
 		}
 
@@ -1797,10 +1896,49 @@ MicroPayments integration enables paid votes (users get charged to vote).
 
 
 
+	/** A must-use plugin changes shared executable files, not just site settings. */
+	static function apf_file_change_allowed($operation)
+	{
+		if (!current_user_can('manage_options') || !wp_is_file_mod_allowed('plugins')) return false;
+		if (is_multisite() && !current_user_can('manage_network_plugins')) return false;
+		if ('install' === $operation) return current_user_can('install_plugins') && current_user_can('activate_plugins');
+		if ('remove' === $operation) return current_user_can('delete_plugins');
+		return false;
+	}
+
+	/** Authorize before admin headers; the renderer also calls this for direct use. */
+	static function apf_request_guard()
+	{
+		if (!current_user_can('manage_options')) {
+			wp_die(esc_html__('You do not have permission to manage the APF Optimizer.', 'rate-star-review'), '', array('response' => 403));
+		}
+		if ('POST' !== ($_SERVER['REQUEST_METHOD'] ?? '') || empty($_POST)) return;
+		foreach (array('_wpnonce', 'videowhisper_apf_install', 'videowhisper_apf_ajax_vwrsr_vote', 'videowhisper_apf_ajax_vwrsr_review', 'videowhisper_apf_ajax_vwrsr_reviews') as $field) {
+			// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Shape validation before nonce verification and field sanitization.
+			if (isset($_POST[$field]) && !is_string($_POST[$field])) {
+				wp_die(esc_html__('Invalid APF request. Reload the page and try again.', 'rate-star-review'), '', array('response' => 400));
+			}
+		}
+		check_admin_referer('vwsec');
+		if (!isset($_POST['videowhisper_apf_install'])) return;
+		$choice = wp_unslash($_POST['videowhisper_apf_install']);
+		if (!in_array($choice, array('0', '1'), true)) {
+			wp_die(esc_html__('Invalid APF request. Reload the page and try again.', 'rate-star-review'), '', array('response' => 400));
+		}
+		$install = '1' === $choice;
+		$installed = defined('VIDEOWHISPER_APF_VERSION') ? VIDEOWHISPER_APF_VERSION : 0;
+		if ((!$install && $installed && !self::apf_file_change_allowed('remove')) || ($install && self::APF_VERSION > $installed && !self::apf_file_change_allowed('install'))) {
+			wp_die(esc_html__('APF files were not changed. Plugin file changes must be allowed, and your account needs the corresponding plugin installation and activation or deletion permissions. Multisite also requires network plugin management permission.', 'rate-star-review'), '', array('response' => 403));
+		}
+	}
+
 	static function adminAPF()
 	{
-		$thisAPFversion = '2023.08.27c'; //should match that in apf/allowed-plugins-filter.php
+		self::apf_request_guard();
+		$thisAPFversion = self::APF_VERSION; //matches apf/allowed-plugins-filter.code
 		$options = self::getOptions();
+		$can_install = self::apf_file_change_allowed('install');
+		$can_remove = self::apf_file_change_allowed('remove');
 		
 ?>
 <div class="wrap">
@@ -1826,11 +1964,9 @@ if ( 'POST' === sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ?? '
 {
 	if ( ! empty( $_POST ) )
 	{
-		check_admin_referer( 'vwsec' );
-
 		if (isset($_POST['videowhisper_apf_install']))
 		{
-			$install = intval( wp_unslash( $_POST['videowhisper_apf_install'] ) );
+			$install = '1' === wp_unslash($_POST['videowhisper_apf_install']);
 
 			if (!$install && $installed)
 			{
@@ -1890,9 +2026,10 @@ if ( 'POST' === sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ?? '
 <?php wp_nonce_field( 'vwsec' ); ?>
 
 <h3>Use APF</h3>
+<p><?php echo esc_html__('Installing or updating APF requires plugin installation and activation permissions; removing it requires plugin deletion permission. Plugin file changes must be allowed. On multisite, network plugin management permission is also required.', 'rate-star-review'); ?></p>
 <select name="videowhisper_apf_install">
-	<option value="0">Do Not Install / Remove</option>
-	<option value="1" <?php if ($installed) echo 'selected'; ?>>Install / Update / Keep</option>
+	<option value="0" <?php disabled($installed && !$can_remove); ?>>Do Not Install / Remove</option>
+	<option value="1" <?php if ($installed) echo 'selected'; ?> <?php disabled($thisAPFversion > $installed && !$can_install); ?>>Install / Update / Keep</option>
 </select>
 <?php
 echo '<br>' . esc_html__( 'Detected APF Version:', 'rate-star-review' ) . ' ' . esc_html( $installed );

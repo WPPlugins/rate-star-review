@@ -1,0 +1,104 @@
+{
+  "upstream_version": "2.9.4",
+  "distribution_url": "https://registry.npmjs.org/fomantic-ui/-/fomantic-ui-2.9.4.tgz",
+  "distribution_sha256": "1b73022ddc52f74b399211f0d51e1ca8dfcc167a91948c30ff32c7c8afbb043b",
+  "matches": {
+    "components/button.min.css": {
+      "sha256": "12d6b4aabd1dbf2eac0420108bc95d9db1e548fc88cca77d6b75530f26f09d9d",
+      "distribution_match": true
+    },
+    "components/card.min.css": {
+      "sha256": "13d3fe093f8b5adc8bda09a3347150c6dd6fafa008b638fae363fb8e7637c729",
+      "distribution_match": true
+    },
+    "components/container.min.css": {
+      "sha256": "1b6e4a1e104060fc5278caabb2fcb2b621bce10fae40793f4b28d55a1e2cbe08",
+      "distribution_match": true
+    },
+    "components/dropdown.min.css": {
+      "sha256": "2066755f0ddf84cbae3bab6133b66e12e5aa1a54f5037b2f7584e49eabc15437",
+      "distribution_match": true
+    },
+    "components/form.min.css": {
+      "sha256": "f79cbd4e0cfb62472dcec31d1cf6af043ed82a1f25d175b1d2495860d2f64360",
+      "distribution_match": true
+    },
+    "components/header.min.css": {
+      "sha256": "fc4ec033d1d12709c0c42ba4d2929898fe2cd7cfc90191908503e221c2839b1f",
+      "distribution_match": true
+    },
+    "components/icon.min.css": {
+      "sha256": "a6377045a9926d75c7d964c38db04c659cf6f93d0bd62d7f7bd4dc739e29653e",
+      "distribution_match": true
+    },
+    "components/image.min.css": {
+      "sha256": "774de87a0686510d4dcb51de96f295680ca97649db2feaaa0b6e957806f8aff7",
+      "distribution_match": true
+    },
+    "components/input.min.css": {
+      "sha256": "83351730bc42562ab6ea61a527dcbc8011173d6910f595a36f4e9846285dd02b",
+      "distribution_match": true
+    },
+    "components/label.min.css": {
+      "sha256": "113fc2d8721f3da65ea372fc0aa9e3f0d40f81e74007c11cd97800a40e572b32",
+      "distribution_match": true
+    },
+    "components/loader.min.css": {
+      "sha256": "8edf932775fa77fe9abcddfa410924d3ba8c71732a65b62cc8835b69ba239b74",
+      "distribution_match": true
+    },
+    "components/message.min.css": {
+      "sha256": "80df9c865d6a71bb1d705817a090e68d6287ce638ca94b82ccd8f442088a80fa",
+      "distribution_match": true
+    },
+    "components/rating.min.css": {
+      "sha256": "4813633fb2a2448c62659883d1b80d60377689c93031523caad86e2773175768",
+      "distribution_match": true
+    },
+    "components/rating.min.js": {
+      "sha256": "988e255410e1d740466f38b865236931102ef5e97cf308836b16f5ffbfb731bb",
+      "distribution_match": true
+    },
+    "components/reset.min.css": {
+      "sha256": "4bcf4216cd844ab6b69201054c55ba68a0b3ea3a76642641c535b5e536bbc51e",
+      "distribution_match": true
+    },
+    "components/segment.min.css": {
+      "sha256": "7afe853a02fd48520f2b1162e3e25bda52799741d21ef8d45914cfc3fa7d10c6",
+      "distribution_match": true
+    },
+    "components/site.min.css": {
+      "sha256": "f79598a1173ca615bdd63fcd8f51e2104adebd82f8bf66c14ff41ed588c4e70e",
+      "distribution_match": true
+    },
+    "components/site.min.js": {
+      "sha256": "008cec7cce68a837f1056adccf34ff30a19227cf0cf20762f53a6a121a1a8840",
+      "distribution_match": true
+    },
+    "themes/default/assets/fonts/brand-icons.woff": {
+      "sha256": "f9217f66874b0c01cd8c10b6a295dbc4f609acb6f5adc41c37da46641b57eb02",
+      "distribution_match": true
+    },
+    "themes/default/assets/fonts/brand-icons.woff2": {
+      "sha256": "8ea8791754915a898a3100e63e32978a6d1763be6df8e73a39d3a90d691cdeef",
+      "distribution_match": true
+    },
+    "themes/default/assets/fonts/icons.woff": {
+      "sha256": "3f6d3488cf65374f6f676c315340b0ac2be832bd55240c809448e36ef9b96326",
+      "distribution_match": true
+    },
+    "themes/default/assets/fonts/icons.woff2": {
+      "sha256": "9834b82ad26e2a37583d22676a12dd2eb0fe7c80356a2114d0db1aa8b3899537",
+      "distribution_match": true
+    },
+    "themes/default/assets/fonts/outline-icons.woff": {
+      "sha256": "cb9e9e693192413cde2b1f21c1dc1d44b6fe7b27cc2b458e8b359d18f9ff8f4e",
+      "distribution_match": true
+    },
+    "themes/default/assets/fonts/outline-icons.woff2": {
+      "sha256": "e42a88444448ac3d60549cc7c1ff2c8a9cac721034c073d80a14a44e79730cca",
+      "distribution_match": true
+    }
+  },
+  "patches": []
+}

@@ -5,17 +5,15 @@ Author URI: https://videowhisper.com
 Plugin Name: Rate Star Review
 Plugin URI: https://fanspaysite.com/
 Donate link: https://videowhisper.com/?p=Invest
-Tags: rate, star, review, vote, ajax
-Requires at least: 5.1
-Tested up to: 6.9
-Stable tag: 1.6.5
+Tags: star rating, rating system, reviews, voting, testimonials
+Requires at least: 6.9
+Requires PHP: 8.2
+Tested up to: 7.1
+Stable tag: trunk
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Boost engagement with AJAX-driven star ratings, reviews, vote buttons for content.
-
-Includes a bundled runtime subset of Fomantic UI 2.9.4 component assets for frontend styling and rating behavior. Fomantic UI is MIT licensed; see scripts/semantic/LICENSE.md in the plugin package.
-
 
 == Description ==
 
@@ -108,7 +106,34 @@ Then list all reviews for all parts, [videowhisper_reviews post_id="1"] or just 
 == Screenshots ==
 1. Review form and review list.
 
+
+== Frequently Asked Questions ==
+= Where do I report security bugs found in this plugin? =
+
+Please report security bugs found in the source code of the undefined plugin through the [Patchstack Vulnerability Disclosure  Program](https://patchstack.com/database/vdp/9e5fbe07-5d51-48e2-9300-9abd41fa4394). The Patchstack team will assist you with verification, CVE assignment, and notify the developers of this plugin.
+
+
 == Changelog ==
+
+= 1.6.10 =
+* Require plugin file-modification policy and native installation/activation or deletion permissions for APF optimizer files; multisite also requires network plugin management permission. Existing APF files and settings are retained when a change is denied.
+* Include pinned UI source/build instructions and the upstream icon-font license notice.
+* Security: constrain shortcode and AJAX interface IDs before they enter JavaScript declarations, callbacks and controls.
+* Reject array-shaped vote and review fields before processing, while retaining existing nonce, login, review ownership and moderation checks.
+* Encode review controls and startup data for their final JavaScript and HTML contexts.
+* Requires WordPress 6.9 and PHP 8.2 or newer.
+
+= 1.6.9 =
+* Fixed late-rendered vote and review shortcode startup scripts so they run from the page footer after WordPress has rendered the content.
+
+= 1.6.8 =
+* Fixed front-end vote and review AJAX URLs when a security plugin uses a private admin path, keeping public requests on WordPress's standard wp-admin/admin-ajax.php endpoint.
+
+= 1.6.7 =
+* Moved front-end shortcode scripts to WordPress's inline-script API for improved compatibility with modern content security policies.
+
+= 1.6.6 =
+* Moved screenshots to SVN assets and updated WordPress.org support metadata.
 
 = 1.6.5 =
 * Security: prevent arbitrary post updates through review AJAX requests by limiting updates to the current user's review in the same review context
@@ -137,3 +162,12 @@ Then list all reviews for all parts, [videowhisper_reviews post_id="1"] or just 
 
 = 1.1.1 =
 * First release.
+
+== Upgrade Notice ==
+
+= 1.6.10 =
+Security update for shortcode interface IDs and malformed vote/review requests. Existing votes, reviews, permissions and moderation settings are retained. Requires WordPress 6.9 and PHP 8.2 or newer.
+
+== Third-party UI assets ==
+
+Bundled Fomantic UI code is MIT licensed. Human-readable upstream source, reproducible distribution/build instructions, the exact local patch and font notices are in `scripts/semantic/README.txt` and `scripts/semantic/asset-provenance.txt`. Fonts retain their separately stated licenses. Build tools are not required on WordPress hosting.

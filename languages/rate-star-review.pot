@@ -1,223 +1,310 @@
-#, fuzzy
+# Copyright (C) 2026 VideoWhisper.com
+# This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Rate Star Review - AJAX Reviews for Content, with Star "
-"Ratings\n"
-"POT-Creation-Date: 2024-04-28 13:00+0300\n"
-"PO-Revision-Date: 2022-12-28 16:17+0200\n"
-"Last-Translator: VideoWhisper.com <submit.ticket@videowhisper.com>\n"
-"Language-Team: VideoWhisper.com <submit.ticket@videowhisper.com>\n"
+"Project-Id-Version: Rate Star Review Vote - AJAX Reviews, Votes, Star Ratings 1.6.10\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/rate-star-review\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
-"X-Generator: Poedit 3.4.2\n"
-"X-Poedit-Basepath: ..\n"
-"X-Poedit-Flags-xgettext: --add-comments=translators:\n"
-"X-Poedit-WPHeader: rate-star-review.php\n"
-"X-Poedit-SourceCharset: UTF-8\n"
-"X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;"
-"esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;"
-"_n_noop:1,2;_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
-"X-Poedit-SearchPath-0: .\n"
-"X-Poedit-SearchPathExcluded-0: *.min.js\n"
+"POT-Creation-Date: 2026-11-04T23:31:47+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: rate-star-review\n"
 
-#: rate-star-review.php:115
+#. Plugin Name of the plugin
+#: rate-star-review.php:3
+msgid "Rate Star Review Vote - AJAX Reviews, Votes, Star Ratings"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: rate-star-review.php:4
+msgid "https://videowhisper.com"
+msgstr ""
+
+#. Description of the plugin
+#: rate-star-review.php:5
+msgid "<strong>Rate Star Review Vote - AJAX Reviews, Votes, Star Ratings</strong>: Multiple ratings and reviews for content (including custom post types) using AJAX. <a href='https://consult.videowhisper.com?topic=Rate-Star-Review'>Contact Us</a> | <a href='https://wordpress.org/support/plugin/rate-star-review/reviews/#new-post'>Review Plugin</a>"
+msgstr ""
+
+#. Author of the plugin
+#: rate-star-review.php:7
+msgid "VideoWhisper.com"
+msgstr ""
+
+#. Author URI of the plugin
+#: rate-star-review.php:8
+msgid "https://videowhisper.com/"
+msgstr ""
+
+#: rate-star-review.php:114
 msgid "My Review"
 msgstr ""
 
-#: rate-star-review.php:117 rate-star-review.php:1020
+#: rate-star-review.php:116
+#: rate-star-review.php:1480
 msgid "Reviews"
 msgstr ""
 
-#: rate-star-review.php:449 rate-star-review.php:998
-msgid "Votes"
+#: rate-star-review.php:462
+msgid "Content Type"
 msgstr ""
 
-#: rate-star-review.php:457
-msgid "Retract Vote"
-msgstr ""
-
-#: rate-star-review.php:469
-msgid "Pay"
-msgstr ""
-
-#: rate-star-review.php:474
-msgid "Vote"
-msgstr ""
-
-#: rate-star-review.php:588
-msgid "Average Rating"
-msgstr ""
-
-#: rate-star-review.php:642
-msgid "Review Form"
-msgstr ""
-
-#: rate-star-review.php:698
-msgid "Login to review content!"
-msgstr ""
-
-#: rate-star-review.php:698
-msgid "Login"
-msgstr ""
-
-#: rate-star-review.php:698
-msgid "Register"
-msgstr ""
-
-#: rate-star-review.php:759
-msgid "Updating Reviews"
-msgstr ""
-
-#: rate-star-review.php:817 rate-star-review.php:837
+#: rate-star-review.php:468
+#: rate-star-review.php:1252
+#: rate-star-review.php:1272
 msgid "Category"
 msgstr ""
 
-#: rate-star-review.php:819 rate-star-review.php:839
-msgid "Title"
+#: rate-star-review.php:728
+#: rate-star-review.php:757
+msgid "Invalid vote request."
 msgstr ""
 
-#: rate-star-review.php:820 rate-star-review.php:840
-#: rate-star-review.php:1034
-msgid "Review"
+#: rate-star-review.php:818
+#: rate-star-review.php:1452
+msgid "Votes"
 msgstr ""
 
-#: rate-star-review.php:821
-msgid "Updating Review"
+#: rate-star-review.php:826
+msgid "Retract Vote"
 msgstr ""
 
-#: rate-star-review.php:821 rate-star-review.php:1027
-msgid "Update Review"
+#: rate-star-review.php:838
+msgid "Pay"
 msgstr ""
 
-#: rate-star-review.php:834
+#: rate-star-review.php:843
+msgid "Vote"
+msgstr ""
+
+#: rate-star-review.php:971
+msgid "Average Rating"
+msgstr ""
+
+#: rate-star-review.php:1045
+msgid "Review Form"
+msgstr ""
+
+#: rate-star-review.php:1076
+#: rate-star-review.php:1112
+msgid "Invalid review request."
+msgstr ""
+
+#: rate-star-review.php:1087
+msgid "Login to review content!"
+msgstr ""
+
+#: rate-star-review.php:1087
+msgid "Login"
+msgstr ""
+
+#: rate-star-review.php:1087
+msgid "Register"
+msgstr ""
+
+#: rate-star-review.php:1095
+msgid "You are not allowed to write reviews."
+msgstr ""
+
+#: rate-star-review.php:1153
+msgid "Review not found for current user."
+msgstr ""
+
+#: rate-star-review.php:1163
+msgid "Unable to save review."
+msgstr ""
+
+#: rate-star-review.php:1168
+msgid "Review submitted for moderation."
+msgstr ""
+
+#: rate-star-review.php:1183
+msgid "Updating Reviews"
+msgstr ""
+
+#: rate-star-review.php:1214
+msgid "Integration Error: Multiple reviews found for this context!"
+msgstr ""
+
+#: rate-star-review.php:1221
+msgid "Your review is pending moderation."
+msgstr ""
+
+#: rate-star-review.php:1249
+#: rate-star-review.php:1269
 msgid "Rating"
 msgstr ""
 
-#: rate-star-review.php:841
+#: rate-star-review.php:1254
+#: rate-star-review.php:1274
+msgid "Title"
+msgstr ""
+
+#: rate-star-review.php:1255
+#: rate-star-review.php:1275
+#: rate-star-review.php:1494
+msgid "Review"
+msgstr ""
+
+#: rate-star-review.php:1256
+msgid "Updating Review"
+msgstr ""
+
+#: rate-star-review.php:1256
+#: rate-star-review.php:1487
+msgid "Update Review"
+msgstr ""
+
+#: rate-star-review.php:1274
+msgid "Review Heading"
+msgstr ""
+
+#: rate-star-review.php:1276
 msgid "Saving Review"
 msgstr ""
 
-#: rate-star-review.php:841
+#: rate-star-review.php:1276
 msgid "Add Review"
 msgstr ""
 
-#: rate-star-review.php:889
+#: rate-star-review.php:1338
 msgid "Loading Reviews"
 msgstr ""
 
-#: rate-star-review.php:1004 rate-star-review.php:1158
+#: rate-star-review.php:1367
+#: rate-star-review.php:1382
+msgid "Invalid reviews request."
+msgstr ""
+
+#: rate-star-review.php:1420
+msgid "No reviews, yet."
+msgstr ""
+
+#: rate-star-review.php:1464
+#: rate-star-review.php:1623
 msgid "Settings"
 msgstr ""
 
-#: rate-star-review.php:1018
+#: rate-star-review.php:1478
 msgctxt "Post Type General Name"
 msgid "Reviews"
 msgstr ""
 
-#: rate-star-review.php:1019
+#: rate-star-review.php:1479
 msgctxt "Post Type Singular Name"
 msgid "Review"
 msgstr ""
 
-#: rate-star-review.php:1021
+#: rate-star-review.php:1481
 msgid "Parent Review:"
 msgstr ""
 
-#: rate-star-review.php:1022
+#: rate-star-review.php:1482
 msgid "All Reviews"
 msgstr ""
 
-#: rate-star-review.php:1023
+#: rate-star-review.php:1483
 msgid "View Review"
 msgstr ""
 
-#: rate-star-review.php:1024
+#: rate-star-review.php:1484
 msgid "Add New Review"
 msgstr ""
 
-#: rate-star-review.php:1025
+#: rate-star-review.php:1485
 msgid "New Review"
 msgstr ""
 
-#: rate-star-review.php:1026
+#: rate-star-review.php:1486
 msgid "Edit Review"
 msgstr ""
 
-#: rate-star-review.php:1028
+#: rate-star-review.php:1488
 msgid "Search Reviews"
 msgstr ""
 
-#: rate-star-review.php:1029
+#: rate-star-review.php:1489
 msgid "No Reviews found"
 msgstr ""
 
-#: rate-star-review.php:1030
+#: rate-star-review.php:1490
 msgid "No Reviews found in Trash"
 msgstr ""
 
-#: rate-star-review.php:1035
+#: rate-star-review.php:1495
 msgid "Browse Reviews"
 msgstr ""
 
-#: rate-star-review.php:1133
+#: rate-star-review.php:1596
 msgid "Add Plugins"
 msgstr ""
 
-#: rate-star-review.php:1140
+#: rate-star-review.php:1605
 msgid "Contact Support"
 msgstr ""
 
-#: rate-star-review.php:1166
+#: rate-star-review.php:1631
 msgid "APF Optimizer"
 msgstr ""
 
-#: rate-star-review.php:1173
+#: rate-star-review.php:1638
 msgid "Documentation"
 msgstr ""
 
-#: rate-star-review.php:1180
+#: rate-star-review.php:1645
 msgid "Discuss WP Plugin"
 msgstr ""
 
-#: rate-star-review.php:1187
+#: rate-star-review.php:1652
 msgid "Review WP Plugin"
 msgstr ""
 
-#: rate-star-review.php:1194
+#: rate-star-review.php:1659
 msgid "Video Hosting"
 msgstr ""
 
-#: rate-star-review.php:1201
+#: rate-star-review.php:1666
 msgid "Live Stream Hosting"
 msgstr ""
 
-#: rate-star-review.php:1208
+#: rate-star-review.php:1673
 msgid "Full Feature Plans"
 msgstr ""
 
-#. Plugin Name of the plugin/theme
-msgid "Rate Star Review Vote - AJAX Reviews, Votes, Star Ratings"
+#: rate-star-review.php:1846
+#: rate-star-review.php:1878
+msgid "Category IDs for"
 msgstr ""
 
-#. Plugin URI of the plugin/theme
-msgid "https://videowhisper.com"
+#: rate-star-review.php:1913
+msgid "You do not have permission to manage the APF Optimizer."
 msgstr ""
 
-#. Description of the plugin/theme
-msgid ""
-"<strong>Rate Star Review Vote - AJAX Reviews, Votes, Star Ratings</"
-"strong>: Multiple ratings and reviews for content (including custom post "
-"types) using AJAX. <a href='https://consult.videowhisper.com?topic=Rate-"
-"Star-Review'>Contact Us</a> | <a href='https://wordpress.org/support/"
-"plugin/rate-star-review/reviews/#new-post'>Review Plugin</a>"
+#: rate-star-review.php:1919
+#: rate-star-review.php:1926
+msgid "Invalid APF request. Reload the page and try again."
 msgstr ""
 
-#. Author of the plugin/theme
-msgid "VideoWhisper.com"
+#: rate-star-review.php:1931
+msgid "APF files were not changed. Plugin file changes must be allowed, and your account needs the corresponding plugin installation and activation or deletion permissions. Multisite also requires network plugin management permission."
 msgstr ""
 
-#. Author URI of the plugin/theme
-msgid "https://videowhisper.com/"
+#: rate-star-review.php:1954
+#: rate-star-review.php:2035
+msgid "Detected APF Version:"
+msgstr ""
+
+#: rate-star-review.php:1957
+msgid "APF not detected. Save Changes to install and activate!"
+msgstr ""
+
+#: rate-star-review.php:2029
+msgid "Installing or updating APF requires plugin installation and activation permissions; removing it requires plugin deletion permission. Plugin file changes must be allowed. On multisite, network plugin management permission is also required."
+msgstr ""
+
+#: rate-star-review.php:2036
+msgid "Local APF Version:"
 msgstr ""
