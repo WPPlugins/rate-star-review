@@ -3,7 +3,7 @@
 Plugin Name: Rate Star Review Vote - AJAX Reviews, Votes, Star Ratings
 Plugin URI: https://videowhisper.com 
 Description: <strong>Rate Star Review Vote - AJAX Reviews, Votes, Star Ratings</strong>: Multiple ratings and reviews for content (including custom post types) using AJAX. <a href='https://consult.videowhisper.com?topic=Rate-Star-Review'>Contact Us</a> | <a href='https://wordpress.org/support/plugin/rate-star-review/reviews/#new-post'>Review Plugin</a> 
-Version: 1.6.10
+Version: 1.7.0
 Author: VideoWhisper.com
 Author URI: https://videowhisper.com/
 Contributors: videowhisper, VideoWhisper.com
@@ -17,9 +17,12 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
+require_once __DIR__ . '/inc/listing.php';
+
 if (!class_exists("VWrateStarReview"))
 {
 	class VWrateStarReview {
+		use VideoWhisper\RateStarReview\Listing;
 		const APF_VERSION = '2023.08.27c';
 
 		public function __construct()
@@ -68,6 +71,9 @@ if (!class_exists("VWrateStarReview"))
 			//web app ajax calls
 			add_action( 'wp_ajax_vwrsr_vote', array('VWrateStarReview','vwrsr_vote') );
 			add_action( 'wp_ajax_nopriv_vwrsr_vote', array('VWrateStarReview','vwrsr_vote') );
+			add_action( 'wp_ajax_vwrsr_listing_vote', array( __CLASS__, 'listing_vote' ) );
+			add_action( 'wp_ajax_vwrsr_listing_summary', array( __CLASS__, 'listing_summary_request' ) );
+			add_action( 'wp_ajax_nopriv_vwrsr_listing_summary', array( __CLASS__, 'listing_summary_request' ) );
 
 			add_action( 'wp_ajax_vwrsr_review', array('VWrateStarReview','vwrsr_review') );
 			add_action( 'wp_ajax_nopriv_vwrsr_review', array('VWrateStarReview','vwrsr_review') );

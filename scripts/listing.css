@@ -1,0 +1,7 @@
+.vwrsr-listing{display:inline-flex;align-items:center;flex-wrap:wrap;gap:.4rem;font-size:.85rem;line-height:1.4;max-width:100%}
+.vwrsr-listing-stars{display:inline-flex;align-items:center;gap:.3rem;color:inherit}
+.vwrsr-listing-stars i.star.icon{color:#d49a13;margin:0 .06em 0 0;font-size:.92em}
+.vwrsr-listing .ui.button{margin:0;white-space:normal}
+.vwrsr-listing-count{font-variant-numeric:tabular-nums;margin-inline-start:.3em}
+.vwrsr-listing-status:empty{display:none}
+.vwrsr-listing-status{flex-basis:100%;font-size:.85em}

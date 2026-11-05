@@ -48,6 +48,8 @@ Enhance your WordPress site with the Rate Star Review plugin, enabling users to 
 * Integrates with [MicroPayments](https://wordpress.org/plugins/paid-membership/ "MicroPayments/FansPaysite – Paid Author Subscriptions, Digital Assets, Downloads, Membership") Plugin to support paid votes on selected categories, introduce skin in the game for contests and premium content
 * Bundles only the Fomantic UI runtime subset used by this plugin, including required font assets
 * Privacy setting to optionally show recent voter display names in frontend vote metadata; disabled by default
+* Compact server-rendered listing summaries for MicroPayments, Picture Gallery and Video Share VOD: independent stars and likes, with no per-card startup requests
+* Free likes and permitted retractions work directly in supported listings; paid votes open the item page for the existing explicit payment workflow
 * Review moderation setting to save reviews as pending and approve them from the Reviews admin section
 * Optional review role allowlist to restrict review writing to specific WordPress roles, in addition to user capability to read content
 
@@ -78,6 +80,8 @@ Displays average rating for a post (average of all ratings for that post).
 
 = Post Metas =
 
+Integrators can call `VWrateStarReview::listing_summary( $post_id, array( 'stars' => true, 'likes' => true ) )` after authorizing each public listing item. AJAX listings should call `VWrateStarReview::enqueue_listing_assets()` on their initial page. The helper renders published public post metadata only, excludes password-protected items, and respects the configured voting post types/categories. It does not reveal voter identities. Likes require sign-in; paid votes keep the existing item-page flow. Existing shortcode integrations remain available.
+
 Updates these meta valuate when rating posts:
 - rateStarReview_rating = average rating normalized as value between 0 and 1 (multiply with maximum to display)
 - rateStarReview_ratingNumber = number of reviews
@@ -105,6 +109,7 @@ Then list all reviews for all parts, [videowhisper_reviews post_id="1"] or just 
 
 == Screenshots ==
 1. Review form and review list.
+2. Compact star ratings and like controls integrated into a MicroPayments catalog, with fictional demo content and illustrative ratings.
 
 
 == Frequently Asked Questions ==
@@ -114,6 +119,11 @@ Please report security bugs found in the source code of the undefined plugin thr
 
 
 == Changelog ==
+
+= 1.7.0 =
+* Add compact server-rendered listing stars, like counters and free-like buttons for content-plugin integrations, with one delegated browser handler and no per-card startup requests.
+* Keep voting categories, post types and retraction settings; paid votes use the existing item-page payment workflow.
+* Add an optional integration API while retaining all existing shortcode, review and vote behavior.
 
 = 1.6.10 =
 * Require plugin file-modification policy and native installation/activation or deletion permissions for APF optimizer files; multisite also requires network plugin management permission. Existing APF files and settings are retained when a change is denied.
@@ -164,6 +174,9 @@ Please report security bugs found in the source code of the undefined plugin thr
 * First release.
 
 == Upgrade Notice ==
+
+= 1.7.0 =
+Compact stars and likes for integrated content listings. Existing reviews, votes, balances and voting settings are retained. Paid voting continues on the item page.
 
 = 1.6.10 =
 Security update for shortcode interface IDs and malformed vote/review requests. Existing votes, reviews, permissions and moderation settings are retained. Requires WordPress 6.9 and PHP 8.2 or newer.
