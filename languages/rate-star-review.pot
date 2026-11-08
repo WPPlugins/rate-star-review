@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Rate Star Review Vote - AJAX Reviews, Votes, Star Ratings 1.7.0\n"
+"Project-Id-Version: Rate Star Review Vote - AJAX Reviews, Votes, Star Ratings 1.7.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/rate-star-review\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-05T13:42:41+00:00\n"
+"POT-Creation-Date: 2026-11-08T21:25:22+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: rate-star-review\n"
@@ -39,6 +39,130 @@ msgstr ""
 msgid "https://videowhisper.com/"
 msgstr ""
 
+#: inc/class-suite-admin-navigation-v1.php:17
+msgid "Shared wallet review"
+msgstr ""
+
+#: inc/class-suite-admin-navigation-v1.php:18
+#: inc/class-suite-admin-navigation-v1.php:27
+msgid "Creator setup"
+msgstr ""
+
+#: inc/class-suite-admin-navigation-v1.php:19
+msgid "Saved-media recovery"
+msgstr ""
+
+#: inc/class-suite-admin-navigation-v1.php:20
+msgid "Audio and downloads"
+msgstr ""
+
+#: inc/class-suite-admin-navigation-v1.php:22
+msgid "Creator profile"
+msgstr ""
+
+#: inc/class-suite-admin-navigation-v1.php:24
+msgid "Collections and series"
+msgstr ""
+
+#: inc/class-suite-admin-navigation-v1.php:28
+msgid "Viewing experience"
+msgstr ""
+
+#: inc/class-suite-admin-navigation-v1.php:30
+msgid "Quick setup"
+msgstr ""
+
+#: inc/class-suite-admin-navigation-v1.php:32
+msgid "Listing integrations"
+msgstr ""
+
+#: inc/class-suite-admin-navigation-v1.php:35
+#: inc/class-suite-admin-navigation-v1.php:118
+msgid "Publishing approval"
+msgstr ""
+
+#: inc/class-suite-admin-navigation-v1.php:36
+#: inc/class-suite-admin-navigation-v1.php:118
+msgid "Preparation jobs"
+msgstr ""
+
+#: inc/class-suite-admin-navigation-v1.php:37
+#: inc/class-suite-admin-navigation-v1.php:118
+msgid "Privacy and retention"
+msgstr ""
+
+#: inc/class-suite-admin-navigation-v1.php:48
+msgid "Legacy commerce review"
+msgstr ""
+
+#. translators: %1$s: Plugin product name.
+#: inc/class-suite-admin-navigation-v1.php:74
+#, php-format
+msgid "%1$s settings"
+msgstr ""
+
+#. translators: %1$s: Plugin product name.
+#: inc/class-suite-admin-navigation-v1.php:74
+#, php-format
+msgid "About %1$s"
+msgstr ""
+
+#: inc/class-suite-admin-navigation-v1.php:89
+msgid "About this workflow and related settings"
+msgstr ""
+
+#: inc/class-suite-admin-navigation-v1.php:91
+msgid "Network commerce review keeps ambiguous legacy records and shared wallets separate until an authorized network administrator reviews them. Navigation links do not copy balances, adopt records or grant access. Review each native approval before applying it."
+msgstr ""
+
+#: inc/class-suite-admin-navigation-v1.php:93
+msgid "Media Pro supplies an alternative local recorder app. Choose webcam, microphone, screen and snapshot capture in the recorder setup. Destination plugins manage the saved video, audio or picture; their upload, publishing and audience permissions still apply."
+msgstr ""
+
+#: inc/class-suite-admin-navigation-v1.php:95
+msgid "Rate Star Review owns rating and voting rules, eligible content and paid-vote behavior. Each content plugin separately chooses whether its listings show stars, likes or both. Paid listing votes open the item page; a listing button does not bypass billing."
+msgstr ""
+
+#: inc/class-suite-admin-navigation-v1.php:97
+msgid "Recover a retained recording only after reviewing its source and existing destination. Recovery reconnects verified records; it does not create a second item, publish old drafts or change their price and audience."
+msgstr ""
+
+#: inc/class-suite-admin-navigation-v1.php:99
+msgid "Collections organize existing creator content into a curated order. Review the collection’s visibility and cover separately. Each saved item retains its native price, source and access checks."
+msgstr ""
+
+#: inc/class-suite-admin-navigation-v1.php:101
+msgid "The creator profile controls public presentation and links to your existing content. Publishing a profile does not grant new creator permissions or expose private originals."
+msgstr ""
+
+#: inc/class-suite-admin-navigation-v1.php:103
+msgid "Viewing settings control the supported video player and optional return-visit features. Playback memory requires the viewer’s separate consent; saved progress does not grant access to a video. Audio history has its own consent and settings."
+msgstr ""
+
+#: inc/class-suite-admin-navigation-v1.php:105
+msgid "Capture or upload media, review its title and destination, then save it. Media Capture creates recordings and snapshots; Video Share VOD manages videos, MicroPayments manages paid audio and downloads, and Picture Gallery manages pictures. Each plugin can also work independently."
+msgstr ""
+
+#: inc/class-suite-admin-navigation-v1.php:106
+msgid "Publishing approval covers supported shared media workflows. Native ownership, upload and publishing rules still apply. Picture Gallery retains its own approval settings. Change an individual creator’s future-publishing approval in their WordPress user profile."
+msgstr ""
+
+#: inc/class-suite-admin-navigation-v1.php:107
+msgid "Preparation jobs run in the background using hosting tools and private storage. A prepared video does not approve its poster or trailer for public use. Privacy and retention settings minimize workflow records; originals, saved content, prices and access grants remain for separate review."
+msgstr ""
+
+#: inc/class-suite-admin-navigation-v1.php:109
+msgid "Related plugins and settings"
+msgstr ""
+
+#: inc/class-suite-admin-navigation-v1.php:115
+msgid "VW Updates: downloads and account connection"
+msgstr ""
+
+#: inc/class-suite-admin-navigation-v1.php:120
+msgid "Hosting and site health"
+msgstr ""
+
 #. translators: 1: average rating on a five-star scale, 2: number of ratings.
 #: inc/listing.php:56
 #, php-format
@@ -59,281 +183,289 @@ msgstr ""
 msgid "Paid vote on item page"
 msgstr ""
 
-#: inc/listing.php:80
+#. translators: 1: like action or status, 2: number of likes.
+#: inc/listing.php:71
+#, php-format
+msgid "%1$s — %2$d like"
+msgid_plural "%1$s — %2$d likes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/listing.php:82
 msgid "Could not update. Open the item page to check your vote."
 msgstr ""
 
-#: inc/listing.php:102
-#: inc/listing.php:106
+#: inc/listing.php:104
+#: inc/listing.php:108
 msgid "Vote unavailable. Open the item page."
 msgstr ""
 
-#: rate-star-review.php:120
+#: rate-star-review.php:121
 msgid "My Review"
 msgstr ""
 
-#: rate-star-review.php:122
-#: rate-star-review.php:1486
+#: rate-star-review.php:123
+#: rate-star-review.php:1487
 msgid "Reviews"
 msgstr ""
 
-#: rate-star-review.php:468
+#: rate-star-review.php:469
 msgid "Content Type"
 msgstr ""
 
-#: rate-star-review.php:474
-#: rate-star-review.php:1258
-#: rate-star-review.php:1278
+#: rate-star-review.php:475
+#: rate-star-review.php:1259
+#: rate-star-review.php:1279
 msgid "Category"
 msgstr ""
 
-#: rate-star-review.php:734
-#: rate-star-review.php:763
+#: rate-star-review.php:735
+#: rate-star-review.php:764
 msgid "Invalid vote request."
 msgstr ""
 
-#: rate-star-review.php:824
-#: rate-star-review.php:1458
+#: rate-star-review.php:825
+#: rate-star-review.php:1459
 msgid "Votes"
 msgstr ""
 
-#: rate-star-review.php:832
+#: rate-star-review.php:833
 msgid "Retract Vote"
 msgstr ""
 
-#: rate-star-review.php:844
+#: rate-star-review.php:845
 msgid "Pay"
 msgstr ""
 
-#: rate-star-review.php:849
+#: rate-star-review.php:850
 msgid "Vote"
 msgstr ""
 
-#: rate-star-review.php:977
+#: rate-star-review.php:978
 msgid "Average Rating"
 msgstr ""
 
-#: rate-star-review.php:1051
+#: rate-star-review.php:1052
 msgid "Review Form"
 msgstr ""
 
-#: rate-star-review.php:1082
-#: rate-star-review.php:1118
+#: rate-star-review.php:1083
+#: rate-star-review.php:1119
 msgid "Invalid review request."
 msgstr ""
 
-#: rate-star-review.php:1093
+#: rate-star-review.php:1094
 msgid "Login to review content!"
 msgstr ""
 
-#: rate-star-review.php:1093
+#: rate-star-review.php:1094
 msgid "Login"
 msgstr ""
 
-#: rate-star-review.php:1093
+#: rate-star-review.php:1094
 msgid "Register"
 msgstr ""
 
-#: rate-star-review.php:1101
+#: rate-star-review.php:1102
 msgid "You are not allowed to write reviews."
 msgstr ""
 
-#: rate-star-review.php:1159
+#: rate-star-review.php:1160
 msgid "Review not found for current user."
 msgstr ""
 
-#: rate-star-review.php:1169
+#: rate-star-review.php:1170
 msgid "Unable to save review."
 msgstr ""
 
-#: rate-star-review.php:1174
+#: rate-star-review.php:1175
 msgid "Review submitted for moderation."
 msgstr ""
 
-#: rate-star-review.php:1189
+#: rate-star-review.php:1190
 msgid "Updating Reviews"
 msgstr ""
 
-#: rate-star-review.php:1220
+#: rate-star-review.php:1221
 msgid "Integration Error: Multiple reviews found for this context!"
 msgstr ""
 
-#: rate-star-review.php:1227
+#: rate-star-review.php:1228
 msgid "Your review is pending moderation."
 msgstr ""
 
-#: rate-star-review.php:1255
-#: rate-star-review.php:1275
+#: rate-star-review.php:1256
+#: rate-star-review.php:1276
 msgid "Rating"
-msgstr ""
-
-#: rate-star-review.php:1260
-#: rate-star-review.php:1280
-msgid "Title"
 msgstr ""
 
 #: rate-star-review.php:1261
 #: rate-star-review.php:1281
-#: rate-star-review.php:1500
+msgid "Title"
+msgstr ""
+
+#: rate-star-review.php:1262
+#: rate-star-review.php:1282
+#: rate-star-review.php:1501
 msgid "Review"
 msgstr ""
 
-#: rate-star-review.php:1262
+#: rate-star-review.php:1263
 msgid "Updating Review"
 msgstr ""
 
-#: rate-star-review.php:1262
-#: rate-star-review.php:1493
+#: rate-star-review.php:1263
+#: rate-star-review.php:1494
 msgid "Update Review"
 msgstr ""
 
-#: rate-star-review.php:1280
+#: rate-star-review.php:1281
 msgid "Review Heading"
 msgstr ""
 
-#: rate-star-review.php:1282
+#: rate-star-review.php:1283
 msgid "Saving Review"
 msgstr ""
 
-#: rate-star-review.php:1282
+#: rate-star-review.php:1283
 msgid "Add Review"
 msgstr ""
 
-#: rate-star-review.php:1344
+#: rate-star-review.php:1345
 msgid "Loading Reviews"
 msgstr ""
 
-#: rate-star-review.php:1373
-#: rate-star-review.php:1388
+#: rate-star-review.php:1374
+#: rate-star-review.php:1389
 msgid "Invalid reviews request."
 msgstr ""
 
-#: rate-star-review.php:1426
+#: rate-star-review.php:1427
 msgid "No reviews, yet."
 msgstr ""
 
-#: rate-star-review.php:1470
-#: rate-star-review.php:1629
+#: rate-star-review.php:1471
+#: rate-star-review.php:1630
 msgid "Settings"
 msgstr ""
 
-#: rate-star-review.php:1484
+#: rate-star-review.php:1485
 msgctxt "Post Type General Name"
 msgid "Reviews"
 msgstr ""
 
-#: rate-star-review.php:1485
+#: rate-star-review.php:1486
 msgctxt "Post Type Singular Name"
 msgid "Review"
 msgstr ""
 
-#: rate-star-review.php:1487
+#: rate-star-review.php:1488
 msgid "Parent Review:"
 msgstr ""
 
-#: rate-star-review.php:1488
+#: rate-star-review.php:1489
 msgid "All Reviews"
 msgstr ""
 
-#: rate-star-review.php:1489
+#: rate-star-review.php:1490
 msgid "View Review"
 msgstr ""
 
-#: rate-star-review.php:1490
+#: rate-star-review.php:1491
 msgid "Add New Review"
 msgstr ""
 
-#: rate-star-review.php:1491
+#: rate-star-review.php:1492
 msgid "New Review"
 msgstr ""
 
-#: rate-star-review.php:1492
+#: rate-star-review.php:1493
 msgid "Edit Review"
 msgstr ""
 
-#: rate-star-review.php:1494
+#: rate-star-review.php:1495
 msgid "Search Reviews"
 msgstr ""
 
-#: rate-star-review.php:1495
+#: rate-star-review.php:1496
 msgid "No Reviews found"
 msgstr ""
 
-#: rate-star-review.php:1496
+#: rate-star-review.php:1497
 msgid "No Reviews found in Trash"
 msgstr ""
 
-#: rate-star-review.php:1501
+#: rate-star-review.php:1502
 msgid "Browse Reviews"
 msgstr ""
 
-#: rate-star-review.php:1602
+#: rate-star-review.php:1603
 msgid "Add Plugins"
 msgstr ""
 
-#: rate-star-review.php:1611
+#: rate-star-review.php:1612
 msgid "Contact Support"
 msgstr ""
 
-#: rate-star-review.php:1637
+#: rate-star-review.php:1638
 msgid "APF Optimizer"
 msgstr ""
 
-#: rate-star-review.php:1644
+#: rate-star-review.php:1645
 msgid "Documentation"
 msgstr ""
 
-#: rate-star-review.php:1651
+#: rate-star-review.php:1652
 msgid "Discuss WP Plugin"
 msgstr ""
 
-#: rate-star-review.php:1658
+#: rate-star-review.php:1659
 msgid "Review WP Plugin"
 msgstr ""
 
-#: rate-star-review.php:1665
+#: rate-star-review.php:1666
 msgid "Video Hosting"
 msgstr ""
 
-#: rate-star-review.php:1672
+#: rate-star-review.php:1673
 msgid "Live Stream Hosting"
 msgstr ""
 
-#: rate-star-review.php:1679
+#: rate-star-review.php:1680
 msgid "Full Feature Plans"
 msgstr ""
 
-#: rate-star-review.php:1852
-#: rate-star-review.php:1884
+#: rate-star-review.php:1853
+#: rate-star-review.php:1885
 msgid "Category IDs for"
 msgstr ""
 
-#: rate-star-review.php:1919
+#: rate-star-review.php:1920
 msgid "You do not have permission to manage the APF Optimizer."
 msgstr ""
 
-#: rate-star-review.php:1925
-#: rate-star-review.php:1932
+#: rate-star-review.php:1926
+#: rate-star-review.php:1933
 msgid "Invalid APF request. Reload the page and try again."
 msgstr ""
 
-#: rate-star-review.php:1937
+#: rate-star-review.php:1938
 msgid "APF files were not changed. Plugin file changes must be allowed, and your account needs the corresponding plugin installation and activation or deletion permissions. Multisite also requires network plugin management permission."
 msgstr ""
 
-#: rate-star-review.php:1960
-#: rate-star-review.php:2041
+#: rate-star-review.php:1961
+#: rate-star-review.php:2042
 msgid "Detected APF Version:"
 msgstr ""
 
-#: rate-star-review.php:1963
+#: rate-star-review.php:1964
 msgid "APF not detected. Save Changes to install and activate!"
 msgstr ""
 
-#: rate-star-review.php:2035
+#: rate-star-review.php:2036
 msgid "Installing or updating APF requires plugin installation and activation permissions; removing it requires plugin deletion permission. Plugin file changes must be allowed. On multisite, network plugin management permission is also required."
 msgstr ""
 
-#: rate-star-review.php:2042
+#: rate-star-review.php:2043
 msgid "Local APF Version:"
 msgstr ""

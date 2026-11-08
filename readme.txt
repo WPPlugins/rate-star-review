@@ -109,7 +109,7 @@ Then list all reviews for all parts, [videowhisper_reviews post_id="1"] or just 
 
 == Screenshots ==
 1. Review form and review list.
-2. Compact star ratings and like controls integrated into a MicroPayments catalog, with fictional demo content and illustrative ratings.
+2. Compact star ratings and icon-only like counters in a MicroPayments catalog, with voting details in hover tooltips and accessible labels.
 
 
 == Frequently Asked Questions ==
@@ -119,6 +119,10 @@ Please report security bugs found in the source code of the undefined plugin thr
 
 
 == Changelog ==
+
+= 1.7.1 =
+* Find creator setup, media approval, preparation jobs and related integration settings from the VideoWhisper toolbar; contextual guidance explains workflow ownership.
+* Listing likes show icons and counters, with translated action/status tooltips and accessible labels. Paid voting still opens the item page.
 
 = 1.7.0 =
 * Add compact server-rendered listing stars, like counters and free-like buttons for content-plugin integrations, with one delegated browser handler and no per-card startup requests.
@@ -174,6 +178,9 @@ Please report security bugs found in the source code of the undefined plugin thr
 * First release.
 
 == Upgrade Notice ==
+
+= 1.7.1 =
+Listing likes show icons and counters, with translated action/status tooltips and accessible labels. Paid voting still opens the item page.
 
 = 1.7.0 =
 Compact stars and likes for integrated content listings. Existing reviews, votes, balances and voting settings are retained. Paid voting continues on the item page.

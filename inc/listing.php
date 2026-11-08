@@ -11,8 +11,8 @@ trait Listing {
 	public static function enqueue_listing_assets() {
 		self::enqueueScripts( array( 'styles' => array( 'button', 'label' ), 'scripts' => array() ) );
 		$base = plugin_dir_url( dirname( __FILE__ ) );
-		wp_enqueue_style( 'vwrsr-listing', $base . 'scripts/listing.css', array(), '1.7.0' );
-		wp_enqueue_script( 'vwrsr-listing', $base . 'scripts/listing.js', array(), '1.7.0', true );
+		wp_enqueue_style( 'vwrsr-listing', $base . 'scripts/listing.css', array(), '1.7.1' );
+		wp_enqueue_script( 'vwrsr-listing', $base . 'scripts/listing.js', array(), '1.7.1', true );
 	}
 
 	/** Only public published items may expose summaries through the shared endpoint. */
@@ -67,13 +67,15 @@ trait Listing {
 			$can_retract = in_array( $policy['retract'], array( '1', '2' ), true );
 			$label = $voted ? __( 'Liked', 'rate-star-review' ) : __( 'Like', 'rate-star-review' );
 			if ( $policy['paid'] ) { $label = __( 'Paid vote on item page', 'rate-star-review' ); }
+			/* translators: 1: like action or status, 2: number of likes. */
+			$description = sprintf( _n( '%1$s — %2$d like', '%1$s — %2$d likes', $count, 'rate-star-review' ), $label, $count );
 			$classes = 'ui mini compact button vwrsr-listing-like' . ( $voted ? ' active' : '' );
 			if ( is_user_logged_in() && current_user_can( 'read' ) && ! $policy['paid'] && ( ! $voted || $can_retract ) ) {
-				$html .= '<button type="button" class="' . esc_attr( $classes ) . '" data-vwrsr-vote="' . ( $voted ? '2' : '1' ) . '" data-nonce="' . esc_attr( wp_create_nonce( self::vote_nonce_action( $post->ID ) ) ) . '" aria-pressed="' . ( $voted ? 'true' : 'false' ) . '">';
+				$html .= '<button type="button" class="' . esc_attr( $classes ) . '"' . ' aria-label="' . esc_attr( $description ) . '" title="' . esc_attr( $label ) . '" data-vwrsr-vote="' . ( $voted ? '2' : '1' ) . '" data-nonce="' . esc_attr( wp_create_nonce( self::vote_nonce_action( $post->ID ) ) ) . '" aria-pressed="' . ( $voted ? 'true' : 'false' ) . '">';
 			} else {
-				$html .= '<a class="' . esc_attr( $classes ) . '" href="' . esc_url( get_permalink( $post ) ) . '">';
+				$html .= '<a class="' . esc_attr( $classes ) . '"' . ' aria-label="' . esc_attr( $description ) . '" title="' . esc_attr( $label ) . '" href="' . esc_url( get_permalink( $post ) ) . '">';
 			}
-			$html .= '<i class="thumbs up outline icon" aria-hidden="true"></i>' . esc_html( $label ) . ' <span class="vwrsr-listing-count">' . esc_html( number_format_i18n( $count ) ) . '</span>';
+			$html .= '<i class="thumbs up ' . ( $voted ? '' : 'outline ' ) . 'icon" aria-hidden="true"></i>' . ( $policy['paid'] ? '<i class="coins icon" aria-hidden="true"></i>' : '' ) . '<span class="vwrsr-listing-count" aria-hidden="true">' . esc_html( number_format_i18n( $count ) ) . '</span>';
 			$html .= is_user_logged_in() && current_user_can( 'read' ) && ! $policy['paid'] && ( ! $voted || $can_retract ) ? '</button>' : '</a>';
 		}
 		if ( '' === $html ) { return ''; }
