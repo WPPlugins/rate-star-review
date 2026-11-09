@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Rate Star Review Vote - AJAX Reviews, Votes, Star Ratings 1.7.1\n"
+"Project-Id-Version: Rate Star Review Vote - AJAX Reviews, Votes, Star Ratings 1.8.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/rate-star-review\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-08T21:25:22+00:00\n"
+"POT-Creation-Date: 2026-11-09T16:38:12+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: rate-star-review\n"
@@ -200,272 +200,309 @@ msgstr ""
 msgid "Vote unavailable. Open the item page."
 msgstr ""
 
-#: rate-star-review.php:121
-msgid "My Review"
+#: inc/translations.php:14
+msgid "Public reviews"
 msgstr ""
 
-#: rate-star-review.php:123
-#: rate-star-review.php:1487
-msgid "Reviews"
+#: inc/translations.php:15
+msgid "Public review messages"
 msgstr ""
 
-#: rate-star-review.php:469
-msgid "Content Type"
+#: inc/translations.php:43
+msgid "Review heading"
 msgstr ""
 
-#: rate-star-review.php:475
-#: rate-star-review.php:1259
-#: rate-star-review.php:1279
-msgid "Category"
+#: inc/translations.php:43
+msgid "Review text"
 msgstr ""
 
-#: rate-star-review.php:735
-#: rate-star-review.php:764
-msgid "Invalid vote request."
+#: inc/translations.php:55
+#: rate-star-review.php:1854
+msgid "Empty review list message"
 msgstr ""
 
-#: rate-star-review.php:825
-#: rate-star-review.php:1459
-msgid "Votes"
-msgstr ""
-
-#: rate-star-review.php:833
-msgid "Retract Vote"
-msgstr ""
-
-#: rate-star-review.php:845
-msgid "Pay"
-msgstr ""
-
-#: rate-star-review.php:850
-msgid "Vote"
-msgstr ""
-
-#: rate-star-review.php:978
-msgid "Average Rating"
-msgstr ""
-
-#: rate-star-review.php:1052
-msgid "Review Form"
-msgstr ""
-
-#: rate-star-review.php:1083
-#: rate-star-review.php:1119
-msgid "Invalid review request."
-msgstr ""
-
-#: rate-star-review.php:1094
-msgid "Login to review content!"
-msgstr ""
-
-#: rate-star-review.php:1094
-msgid "Login"
-msgstr ""
-
-#: rate-star-review.php:1094
-msgid "Register"
-msgstr ""
-
-#: rate-star-review.php:1102
-msgid "You are not allowed to write reviews."
-msgstr ""
-
-#: rate-star-review.php:1160
-msgid "Review not found for current user."
-msgstr ""
-
-#: rate-star-review.php:1170
-msgid "Unable to save review."
-msgstr ""
-
-#: rate-star-review.php:1175
-msgid "Review submitted for moderation."
-msgstr ""
-
-#: rate-star-review.php:1190
-msgid "Updating Reviews"
-msgstr ""
-
-#: rate-star-review.php:1221
-msgid "Integration Error: Multiple reviews found for this context!"
-msgstr ""
-
-#: rate-star-review.php:1228
-msgid "Your review is pending moderation."
-msgstr ""
-
-#: rate-star-review.php:1256
-#: rate-star-review.php:1276
-msgid "Rating"
-msgstr ""
-
-#: rate-star-review.php:1261
-#: rate-star-review.php:1281
-msgid "Title"
-msgstr ""
-
-#: rate-star-review.php:1262
-#: rate-star-review.php:1282
-#: rate-star-review.php:1501
-msgid "Review"
-msgstr ""
-
-#: rate-star-review.php:1263
-msgid "Updating Review"
-msgstr ""
-
-#: rate-star-review.php:1263
-#: rate-star-review.php:1494
-msgid "Update Review"
-msgstr ""
-
-#: rate-star-review.php:1281
-msgid "Review Heading"
-msgstr ""
-
-#: rate-star-review.php:1283
-msgid "Saving Review"
-msgstr ""
-
-#: rate-star-review.php:1283
-msgid "Add Review"
-msgstr ""
-
-#: rate-star-review.php:1345
-msgid "Loading Reviews"
-msgstr ""
-
-#: rate-star-review.php:1374
-#: rate-star-review.php:1389
-msgid "Invalid reviews request."
-msgstr ""
-
-#: rate-star-review.php:1427
+#: inc/translations.php:63
 msgid "No reviews, yet."
 msgstr ""
 
-#: rate-star-review.php:1471
-#: rate-star-review.php:1630
+#: inc/translations.php:76
+msgid "Writing language"
+msgstr ""
+
+#: inc/translations.php:84
+msgid "Choose an available writing language."
+msgstr ""
+
+#: rate-star-review.php:124
+msgid "My Review"
+msgstr ""
+
+#: rate-star-review.php:126
+#: rate-star-review.php:1502
+msgid "Reviews"
+msgstr ""
+
+#: rate-star-review.php:472
+msgid "Content Type"
+msgstr ""
+
+#: rate-star-review.php:478
+#: rate-star-review.php:1269
+#: rate-star-review.php:1290
+msgid "Category"
+msgstr ""
+
+#: rate-star-review.php:738
+#: rate-star-review.php:767
+msgid "Invalid vote request."
+msgstr ""
+
+#: rate-star-review.php:828
+#: rate-star-review.php:1474
+msgid "Votes"
+msgstr ""
+
+#: rate-star-review.php:836
+msgid "Retract Vote"
+msgstr ""
+
+#: rate-star-review.php:848
+msgid "Pay"
+msgstr ""
+
+#: rate-star-review.php:853
+msgid "Vote"
+msgstr ""
+
+#: rate-star-review.php:981
+msgid "Average Rating"
+msgstr ""
+
+#: rate-star-review.php:1056
+msgid "Review Form"
+msgstr ""
+
+#: rate-star-review.php:1088
+#: rate-star-review.php:1124
+msgid "Invalid review request."
+msgstr ""
+
+#: rate-star-review.php:1099
+msgid "Login to review content!"
+msgstr ""
+
+#: rate-star-review.php:1099
+msgid "Login"
+msgstr ""
+
+#: rate-star-review.php:1099
+msgid "Register"
+msgstr ""
+
+#: rate-star-review.php:1107
+msgid "You are not allowed to write reviews."
+msgstr ""
+
+#: rate-star-review.php:1168
+msgid "Review not found for current user."
+msgstr ""
+
+#: rate-star-review.php:1178
+msgid "Unable to save review."
+msgstr ""
+
+#: rate-star-review.php:1183
+msgid "Review submitted for moderation."
+msgstr ""
+
+#: rate-star-review.php:1200
+msgid "Updating Reviews"
+msgstr ""
+
+#: rate-star-review.php:1231
+msgid "Integration Error: Multiple reviews found for this context!"
+msgstr ""
+
+#: rate-star-review.php:1238
+msgid "Your review is pending moderation."
+msgstr ""
+
+#: rate-star-review.php:1266
+#: rate-star-review.php:1287
+msgid "Rating"
+msgstr ""
+
+#: rate-star-review.php:1271
+#: rate-star-review.php:1292
+msgid "Title"
+msgstr ""
+
+#: rate-star-review.php:1272
+#: rate-star-review.php:1293
+#: rate-star-review.php:1516
+msgid "Review"
+msgstr ""
+
+#: rate-star-review.php:1274
+msgid "Updating Review"
+msgstr ""
+
+#: rate-star-review.php:1274
+#: rate-star-review.php:1509
+msgid "Update Review"
+msgstr ""
+
+#: rate-star-review.php:1292
+msgid "Review Heading"
+msgstr ""
+
+#: rate-star-review.php:1295
+msgid "Saving Review"
+msgstr ""
+
+#: rate-star-review.php:1295
+msgid "Add Review"
+msgstr ""
+
+#: rate-star-review.php:1359
+msgid "Loading Reviews"
+msgstr ""
+
+#: rate-star-review.php:1389
+#: rate-star-review.php:1404
+msgid "Invalid reviews request."
+msgstr ""
+
+#: rate-star-review.php:1486
+#: rate-star-review.php:1646
 msgid "Settings"
 msgstr ""
 
-#: rate-star-review.php:1485
+#: rate-star-review.php:1500
 msgctxt "Post Type General Name"
 msgid "Reviews"
 msgstr ""
 
-#: rate-star-review.php:1486
+#: rate-star-review.php:1501
 msgctxt "Post Type Singular Name"
 msgid "Review"
 msgstr ""
 
-#: rate-star-review.php:1488
+#: rate-star-review.php:1503
 msgid "Parent Review:"
 msgstr ""
 
-#: rate-star-review.php:1489
+#: rate-star-review.php:1504
 msgid "All Reviews"
 msgstr ""
 
-#: rate-star-review.php:1490
+#: rate-star-review.php:1505
 msgid "View Review"
 msgstr ""
 
-#: rate-star-review.php:1491
+#: rate-star-review.php:1506
 msgid "Add New Review"
 msgstr ""
 
-#: rate-star-review.php:1492
+#: rate-star-review.php:1507
 msgid "New Review"
 msgstr ""
 
-#: rate-star-review.php:1493
+#: rate-star-review.php:1508
 msgid "Edit Review"
 msgstr ""
 
-#: rate-star-review.php:1495
+#: rate-star-review.php:1510
 msgid "Search Reviews"
 msgstr ""
 
-#: rate-star-review.php:1496
+#: rate-star-review.php:1511
 msgid "No Reviews found"
 msgstr ""
 
-#: rate-star-review.php:1497
+#: rate-star-review.php:1512
 msgid "No Reviews found in Trash"
 msgstr ""
 
-#: rate-star-review.php:1502
+#: rate-star-review.php:1517
 msgid "Browse Reviews"
 msgstr ""
 
-#: rate-star-review.php:1603
+#: rate-star-review.php:1619
 msgid "Add Plugins"
 msgstr ""
 
-#: rate-star-review.php:1612
+#: rate-star-review.php:1628
 msgid "Contact Support"
 msgstr ""
 
-#: rate-star-review.php:1638
+#: rate-star-review.php:1654
 msgid "APF Optimizer"
 msgstr ""
 
-#: rate-star-review.php:1645
+#: rate-star-review.php:1661
 msgid "Documentation"
 msgstr ""
 
-#: rate-star-review.php:1652
+#: rate-star-review.php:1668
 msgid "Discuss WP Plugin"
 msgstr ""
 
-#: rate-star-review.php:1659
+#: rate-star-review.php:1675
 msgid "Review WP Plugin"
 msgstr ""
 
-#: rate-star-review.php:1666
+#: rate-star-review.php:1682
 msgid "Video Hosting"
 msgstr ""
 
-#: rate-star-review.php:1673
+#: rate-star-review.php:1689
 msgid "Live Stream Hosting"
 msgstr ""
 
-#: rate-star-review.php:1680
+#: rate-star-review.php:1696
 msgid "Full Feature Plans"
 msgstr ""
 
-#: rate-star-review.php:1853
-#: rate-star-review.php:1885
+#: rate-star-review.php:1800
+msgid "Keep the public review message within 500 characters."
+msgstr ""
+
+#: rate-star-review.php:1855
+msgid "Public message when there are no reviews. Leave blank for the translated default."
+msgstr ""
+
+#: rate-star-review.php:1875
+#: rate-star-review.php:1907
 msgid "Category IDs for"
 msgstr ""
 
-#: rate-star-review.php:1920
+#: rate-star-review.php:1942
 msgid "You do not have permission to manage the APF Optimizer."
 msgstr ""
 
-#: rate-star-review.php:1926
-#: rate-star-review.php:1933
+#: rate-star-review.php:1948
+#: rate-star-review.php:1955
 msgid "Invalid APF request. Reload the page and try again."
 msgstr ""
 
-#: rate-star-review.php:1938
+#: rate-star-review.php:1960
 msgid "APF files were not changed. Plugin file changes must be allowed, and your account needs the corresponding plugin installation and activation or deletion permissions. Multisite also requires network plugin management permission."
 msgstr ""
 
-#: rate-star-review.php:1961
-#: rate-star-review.php:2042
+#: rate-star-review.php:1983
+#: rate-star-review.php:2064
 msgid "Detected APF Version:"
 msgstr ""
 
-#: rate-star-review.php:1964
+#: rate-star-review.php:1986
 msgid "APF not detected. Save Changes to install and activate!"
 msgstr ""
 
-#: rate-star-review.php:2036
+#: rate-star-review.php:2058
 msgid "Installing or updating APF requires plugin installation and activation permissions; removing it requires plugin deletion permission. Plugin file changes must be allowed. On multisite, network plugin management permission is also required."
 msgstr ""
 
-#: rate-star-review.php:2043
+#: rate-star-review.php:2065
 msgid "Local APF Version:"
 msgstr ""

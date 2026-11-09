@@ -3,7 +3,7 @@
 Plugin Name: Rate Star Review Vote - AJAX Reviews, Votes, Star Ratings
 Plugin URI: https://videowhisper.com 
 Description: <strong>Rate Star Review Vote - AJAX Reviews, Votes, Star Ratings</strong>: Multiple ratings and reviews for content (including custom post types) using AJAX. <a href='https://consult.videowhisper.com?topic=Rate-Star-Review'>Contact Us</a> | <a href='https://wordpress.org/support/plugin/rate-star-review/reviews/#new-post'>Review Plugin</a> 
-Version: 1.7.1
+Version: 1.8.0
 Author: VideoWhisper.com
 Author URI: https://videowhisper.com/
 Contributors: videowhisper, VideoWhisper.com
@@ -19,11 +19,13 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
 require_once __DIR__ . '/inc/class-suite-admin-navigation-v1.php';
 require_once __DIR__ . '/inc/listing.php';
+require_once __DIR__ . '/inc/translations.php';
 
 if (!class_exists("VWrateStarReview"))
 {
 	class VWrateStarReview {
 		use VideoWhisper\RateStarReview\Listing;
+		use VideoWhisper\RateStarReview\Translations;
 		const APF_VERSION = '2023.08.27c';
 
 		public function __construct()
@@ -52,6 +54,7 @@ if (!class_exists("VWrateStarReview"))
 
 		static function plugins_loaded()
 		{
+			add_filter( 'vwml_text_providers_v1', array( __CLASS__, 'translation_providers' ) );
 
 			$plugin = plugin_basename(__FILE__);
 			add_filter("plugin_action_links_$plugin",  array('VWrateStarReview','settings_link') );
@@ -461,7 +464,7 @@ static function reviewCard($post, $rating_max = 5, $contentType = true)
   </div>';
 
 					$htmlCode .= '<div class="content">';
-					$htmlCode .= '<div class="header">  ' . esc_html($post->post_title) . ' </div>';
+					$htmlCode .= '<div class="header">  ' . esc_html( self::translation_output( $post->post_title, 'rate-star-reviews', 'title:' . $post->ID ) ) . ' </div>';
 				
 					if ($contentType)
 					{
@@ -475,7 +478,7 @@ static function reviewCard($post, $rating_max = 5, $contentType = true)
 						if ($cat) $htmlCode .= '<div class="extra">' . esc_html__( 'Category', 'rate-star-review' ) . ': ' . esc_html( $cat->name ) . '</div>';
 					}
 
-					$htmlCode .= '<div class="description" style="max-height:40px; overflow-x: hidden; overflow-y: auto;"><p>' . esc_html( wp_strip_all_tags( $post->post_content ) ) . '</p></div>';
+					$htmlCode .= '<div class="description" style="max-height:40px; overflow-x: hidden; overflow-y: auto;"><p>' . esc_html( self::translation_output( wp_strip_all_tags( $post->post_content ), 'rate-star-reviews', 'body:' . $post->ID ) ) . '</p></div>';
 
 					$htmlCode .='</div>';
 
@@ -890,7 +893,7 @@ static function reviewCard($post, $rating_max = 5, $contentType = true)
 				);
 				
 				$postslist = get_posts($args); //the ratings
-				if (empty($postslist)) $htmlCode = 'No reviews.';
+				if (empty($postslist)) $htmlCode = esc_html( self::translation_empty_message() );
 				else foreach ($postslist as $item) 
 				{
 					$post = get_post($item);
@@ -1035,6 +1038,7 @@ static function reviewCard($post, $rating_max = 5, $contentType = true)
 				'rating_max'   => $atts['rating_max'],
 				'id'           => $id,
 				'uid'          => $updateid,
+				'vwml_context' => apply_filters( 'vwml_public_text_context_v1', '' ),
 				'_wpnonce'     => wp_create_nonce(self::review_nonce_action($atts['content_type'], $atts['content_id'], $atts['post_id'])),
 			));
 
@@ -1076,10 +1080,11 @@ static function reviewCard($post, $rating_max = 5, $contentType = true)
 
 		static function vwrsr_review()
 		{
+			self::translation_read_context();
 			$options = VWrateStarReview::getOptions();
 			$status_message = '';
 
-			if (!self::frontend_request_fields_valid(array('id', 'uid', 'content_type', 'content_id', 'post_id', 'rating_max', 'form', '_wpnonce', 'title', 'content', 'rating', 'rating_id', 'category'))) {
+			if (!self::frontend_request_fields_valid(array('id', 'uid', 'content_type', 'content_id', 'post_id', 'rating_max', 'form', '_wpnonce', 'title', 'content', 'rating', 'rating_id', 'category', 'source_locale', 'vwml_context'))) {
 				wp_die(esc_html__('Invalid review request.', 'rate-star-review'), '', array('response' => 400));
 			}
 			$id = self::frontend_id(wp_unslash($_GET['id'] ?? ''));
@@ -1120,6 +1125,9 @@ static function reviewCard($post, $rating_max = 5, $contentType = true)
 				}
 
 				$existing_review = self::get_user_review($current_user->ID, $content_id, $content_type, $post_id, $options['custom_post']);
+
+				$source_locale = self::translation_validate_language( isset( $_GET['source_locale'] ) ? wp_unslash( $_GET['source_locale'] ) : null, $existing_review ? $existing_review->ID : 0 ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Actor/context nonce checked above.
+				if ( is_wp_error( $source_locale ) ) { wp_die( esc_html( $source_locale->get_error_message() ), '', array( 'response' => 400 ) ); }
 
 				//save
 				$title = sanitize_text_field(wp_unslash($_GET['title'] ?? ''));
@@ -1182,6 +1190,8 @@ static function reviewCard($post, $rating_max = 5, $contentType = true)
 				update_post_meta($rating_id, 'content_id', $content_id);
 				update_post_meta($rating_id, 'content_type', $content_type);
 				update_post_meta($rating_id, 'post_id', $post_id);
+				if ( $source_locale ) { update_post_meta( $rating_id, 'vwrsr_source_locale', $source_locale ); }
+				foreach ( array( 'title', 'body' ) as $field ) { do_action( 'vwml_text_source_changed_v1', 'rate-star-reviews', $field . ':' . $rating_id ); }
 
 				if($category) wp_set_post_categories($rating_id, array($category));
 
@@ -1260,6 +1270,7 @@ static function reviewCard($post, $rating_max = 5, $contentType = true)
 
 					echo '<div class="field"><label>' . esc_html__( 'Title', 'rate-star-review' ) . '</label><input type="text" id="reviewTitle" value="' . esc_attr( $post->post_title ) . '"></div>';
 					echo '<div class="field"><label>' . esc_html__( 'Review', 'rate-star-review' ) . '</label><textarea id="reviewContent" rows="2">' . esc_textarea( $post->post_content ) . '</textarea></div>';
+					echo self::translation_language_field( $post->ID ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped select markup.
 					echo '<button class="ui button" type="submit" onclick="' . self::frontend_review_handler($id, __( 'Updating Review', 'rate-star-review' ), '&form=update&rating_id=' . absint($post->ID)) . '">' . esc_html__( 'Update Review', 'rate-star-review' ) . '</button></div>';
 				}
 			else //add my review
@@ -1280,6 +1291,7 @@ static function reviewCard($post, $rating_max = 5, $contentType = true)
 
 				echo '<div class="field"><label>' . esc_html__( 'Title', 'rate-star-review' ) . '</label><input type="text" placeholder="' . esc_attr__( 'Review Heading', 'rate-star-review' ) . '" id="reviewTitle" value=""></div>';
 				echo '<div class="field"><label>' . esc_html__( 'Review', 'rate-star-review' ) . '</label><textarea id="reviewContent" rows="2"></textarea></div>';
+				echo self::translation_language_field(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped select markup.
 				echo '<button class="ui button" type="submit" onclick="' . self::frontend_review_handler($id, __( 'Saving Review', 'rate-star-review' ), '&form=insert') . '">' . esc_html__( 'Add Review', 'rate-star-review' ) . '</button></div>';
 			}
 
@@ -1292,6 +1304,7 @@ static function reviewCard($post, $rating_max = 5, $contentType = true)
 			vars = vars + \'&title=\' + encodeURIComponent(jQuery(\'#reviewTitle\').val());
 			vars = vars + \'&content=\' + encodeURIComponent(jQuery(\'#reviewContent\').val());
 			vars = vars + \'&category=\' + encodeURIComponent(jQuery(\'#reviewCategory\').val());
+			if (jQuery(\'#reviewLanguage\').length) vars += \'&source_locale=\' + encodeURIComponent(jQuery(\'#reviewLanguage\').val());
 			return vars;
 			}
 			</script>';
@@ -1332,6 +1345,7 @@ static function reviewCard($post, $rating_max = 5, $contentType = true)
 				'content_type' => $atts['content_type'],
 				'post_id'      => $atts['post_id'],
 				'show_average' => $atts['show_average'],
+				'vwml_context' => apply_filters( 'vwml_public_text_context_v1', '' ),
 				'id'           => $id,
 				'_wpnonce'     => wp_create_nonce(self::reviews_nonce_action($atts['content_type'], $atts['content_id'], $atts['post_id'], $id)),
 			));
@@ -1368,9 +1382,10 @@ static function reviewCard($post, $rating_max = 5, $contentType = true)
 
 		static function vwrsr_reviews()
 		{
+			self::translation_read_context();
 			$options = VWrateStarReview::getOptions();
 
-			if (!self::frontend_request_fields_valid(array('id', 'post_id', 'show_average', 'content_type', 'content_id', '_wpnonce'))) {
+			if (!self::frontend_request_fields_valid(array('id', 'post_id', 'show_average', 'content_type', 'content_id', '_wpnonce', 'vwml_context'))) {
 				wp_die(esc_html__('Invalid reviews request.', 'rate-star-review'), '', array('response' => 400));
 			}
 			$id = self::frontend_id(wp_unslash($_GET['id'] ?? ''));
@@ -1424,7 +1439,7 @@ static function reviewCard($post, $rating_max = 5, $contentType = true)
 			}
 			else
 			{
-				echo esc_html__( 'No reviews, yet.', 'rate-star-review' );
+				echo esc_html( self::translation_empty_message() );
 			}
 
 			//get votes list
@@ -1554,6 +1569,7 @@ static function reviewCard($post, $rating_max = 5, $contentType = true)
 				'review_roles' => '',
 				'show_vote_display_names' => 0,
 				'moderate_reviews' => 0,
+				'review_empty_message' => '',
 				'rating_max' => 5,
 				'videowhisper' => 0
 			);
@@ -1781,12 +1797,14 @@ In example, if you have a post presenting an electronic product and want site me
 				if ( 'POST' === sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ?? '' ) ) && ! empty( $_POST ) )
 				{
 				check_admin_referer( 'vwsec' );
+				if ( isset( $_POST['review_empty_message'] ) && ( ! is_string( $_POST['review_empty_message'] ) || mb_strlen( wp_unslash( $_POST['review_empty_message'] ) ) > 500 ) ) { wp_die( esc_html__( 'Keep the public review message within 500 characters.', 'rate-star-review' ), '', array( 'response' => 400 ) ); }
 				
 	
 				foreach ($options as $key => $value)
 					if (isset($_POST[$key])) $options[$key] = sanitize_textarea_field( wp_unslash( $_POST[$key] ) );
 
 					update_option('VWrateStarReview', $options);
+					do_action( 'vwml_text_source_changed_v1', 'rate-star-messages', 'empty' );
 			}
 
 ?>
@@ -1832,6 +1850,10 @@ For more details about using this plugin see <a href="admin.php?page=rate-star-r
 	<option value="1" <?php selected( ! empty( $options['show_vote_display_names'] ) ); ?>>Yes</option>
 </select>
 <br>Opt-in frontend metadata: show recent voter display names instead of hiding voter identities. Disabled by default for privacy.
+
+<h4><?php esc_html_e( 'Empty review list message', 'rate-star-review' ); ?></h4>
+<label for="review_empty_message"><?php esc_html_e( 'Public message when there are no reviews. Leave blank for the translated default.', 'rate-star-review' ); ?></label>
+<input name="review_empty_message" id="review_empty_message" type="text" maxlength="500" value="<?php echo esc_attr( $options['review_empty_message'] ?? '' ); ?>" class="large-text">
 
 <h4>Moderate Reviews</h4>
 <select name="moderate_reviews" id="moderate_reviews">

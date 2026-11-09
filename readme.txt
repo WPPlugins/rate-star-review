@@ -107,9 +107,18 @@ Another example, if an article is about a book with 2 parts, you can also use co
 Then list all reviews for all parts, [videowhisper_reviews post_id="1"] or just for an aspect or part.
 
 
+
+= Public text translations =
+
+With the current Agentic Multilingual Translator active and the relevant public text providers enabled, agents with Site Manager access can draft and separately publish supported public review headings, bodies and the configured empty-list message. Enable Translator drafting/publication and the appropriate Site Manager role, personal and connection permissions. Translating does not publish the original or unlock manual corrections.
+
+The first adapter supports published reviews with an exact association to an ordinary public Post or Page. Session/room reviews and protected parents are excluded. Moderated sites permit authors to draft translations; administrator review is required to publish them. Authors choose a writing language from the site languages. Existing reviews without language metadata use the site source language. Configure the empty-list message in Rate Star settings. If the optional AJAX plugin filter is enabled, include Translator among the allowed review AJAX plugins. Public locale hints never grant read, write or publish permissions.
+
 == Screenshots ==
 1. Review form and review list.
 2. Compact star ratings and icon-only like counters in a MicroPayments catalog, with voting details in hover tooltips and accessible labels.
+3. A native writing-language choice accompanies a synthetic review, with published public text and configured messages available in the visitor’s language.
+
 
 
 == Frequently Asked Questions ==
@@ -119,6 +128,9 @@ Please report security bugs found in the source code of the undefined plugin thr
 
 
 == Changelog ==
+
+= 1.8.0 =
+* Add optional public review and configured-message translations, stored writing languages and signed public AJAX locale hints. Preserve ownership, source freshness and native moderation.
 
 = 1.7.1 =
 * Find creator setup, media approval, preparation jobs and related integration settings from the VideoWhisper toolbar; contextual guidance explains workflow ownership.
