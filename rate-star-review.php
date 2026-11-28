@@ -3,7 +3,7 @@
 Plugin Name: Rate Star Review Vote - AJAX Reviews, Votes, Star Ratings
 Plugin URI: https://videowhisper.com 
 Description: <strong>Rate Star Review Vote - AJAX Reviews, Votes, Star Ratings</strong>: Multiple ratings and reviews for content (including custom post types) using AJAX. <a href='https://consult.videowhisper.com?topic=Rate-Star-Review'>Contact Us</a> | <a href='https://wordpress.org/support/plugin/rate-star-review/reviews/#new-post'>Review Plugin</a> 
-Version: 1.8.0
+Version: 1.8.0.1
 Author: VideoWhisper.com
 Author URI: https://videowhisper.com/
 Contributors: videowhisper, VideoWhisper.com

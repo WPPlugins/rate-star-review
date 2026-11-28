@@ -4,12 +4,11 @@ Author: VideoWhisper.com
 Author URI: https://videowhisper.com
 Plugin Name: Rate Star Review
 Plugin URI: https://fanspaysite.com/
-Donate link: https://videowhisper.com/?p=Invest
 Tags: star rating, rating system, reviews, voting, testimonials
 Requires at least: 6.9
 Requires PHP: 8.2
-Tested up to: 7.1
-Stable tag: trunk
+Tested up to: 7.2
+Stable tag: 1.8.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,7 +16,7 @@ Boost engagement with AJAX-driven star ratings, reviews, vote buttons for conten
 
 == Description ==
 
-Enhance your WordPress site with the Rate Star Review plugin, enabling users to leave star ratings and detailed reviews for any type of content. This robust plugin supports multiple rating dimensions per post, vote buttons, AJAX updates for seamless user experience, and integrates customizable review types by content. Ideal for content creators aiming to improve interaction and obtain feedback, it also features integration options for monetizing votes, making it perfect for contests and premium content strategies.
+Let visitors rate and review posts, pages and custom content on your WordPress site. Use star ratings for directories and recommendations, collect written feedback, or add voting to a community contest. Configure the rating scale, review categories and who can submit feedback.
 
 =  Benefits = 
 * Flexible Review System: Allow users to rate, vote, review any type of content including posts, pages, and custom post types.
@@ -128,6 +127,9 @@ Please report security bugs found in the source code of the undefined plugin thr
 
 
 == Changelog ==
+
+= 1.8.0.1 =
+* Update the reviewed WordPress 7.2 compatibility metadata.
 
 = 1.8.0 =
 * Add optional public review and configured-message translations, stored writing languages and signed public AJAX locale hints. Preserve ownership, source freshness and native moderation.
