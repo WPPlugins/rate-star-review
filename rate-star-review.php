@@ -3,7 +3,7 @@
 Plugin Name: Rate Star Review Vote - AJAX Reviews, Votes, Star Ratings
 Plugin URI: https://videowhisper.com 
 Description: <strong>Rate Star Review Vote - AJAX Reviews, Votes, Star Ratings</strong>: Multiple ratings and reviews for content (including custom post types) using AJAX. <a href='https://consult.videowhisper.com?topic=Rate-Star-Review'>Contact Us</a> | <a href='https://wordpress.org/support/plugin/rate-star-review/reviews/#new-post'>Review Plugin</a> 
-Version: 1.8.0.1
+Version: 1.8.1
 Author: VideoWhisper.com
 Author URI: https://videowhisper.com/
 Contributors: videowhisper, VideoWhisper.com
@@ -93,14 +93,14 @@ if (!class_exists("VWrateStarReview"))
 			if (!is_single()) return $content;
 
 			$options = self::getOptions();
-			if (!$options['review_posts'] && !$options['voting_categories']) return $content;
+			if (empty($options['review_posts']) && empty($options['voting_categories'])) return $content;
 
 			$postID = get_the_ID() ;
 			$post_type = get_post_type( $postID );
 			$preCode = '';
 			$afterCode = '';
 
-			if (isset($options['voting_categories']) && $options['voting_categories'] && $options['vote_posts'])
+			if (!empty($options['voting_categories']) && !empty($options['vote_posts']))
 			{ 
 				$vote_posts = explode(',',$options['vote_posts']);
 
@@ -114,7 +114,7 @@ if (!class_exists("VWrateStarReview"))
 
 			}
 
-			if ($options['review_posts'])
+			if (!empty($options['review_posts']))
 			{
 			$review_posts = explode(',',$options['review_posts']);
 
@@ -1043,7 +1043,7 @@ static function reviewCard($post, $rating_max = 5, $contentType = true)
 			));
 
 			$review_style_components = array('segment', 'form', 'input', 'button', 'loader', 'rating');
-			if ($options['category_select'])
+			if (!empty($options['category_select']))
 			{
 				$review_style_components[] = 'dropdown';
 			}
@@ -1265,7 +1265,7 @@ static function reviewCard($post, $rating_max = 5, $contentType = true)
 					echo '<div class="ui form">';
 					echo '<div class="field"><label>' . esc_html__( 'Rating', 'rate-star-review' ) . '</label><div id="rating" class="ui yellow massive star rating active" data-rating="' . esc_attr( $rating ) . '" data-max-rating="' . esc_attr( intval($options['rating_max']) ) . '"></div></div>';
 
-					if ($options['category_select'])
+					if (!empty($options['category_select']))
 						echo '<div class="field"><label>' . esc_html__( 'Category', 'rate-star-review' ) . '</label>' . wp_dropdown_categories('echo=0&name=reviewCategory' . '&hide_empty=0&class=ui+dropdown&selected=' . $category ) . '</div>';
 
 					echo '<div class="field"><label>' . esc_html__( 'Title', 'rate-star-review' ) . '</label><input type="text" id="reviewTitle" value="' . esc_attr( $post->post_title ) . '"></div>';
@@ -1286,7 +1286,7 @@ static function reviewCard($post, $rating_max = 5, $contentType = true)
 				echo '<div class="ui form">';
 				echo '<div class="field"><label>' . esc_html__( 'Rating', 'rate-star-review' ) . '</label><div id="rating" class="ui yellow massive star rating active" data-rating="3" data-max-rating="' . esc_attr( intval($options['rating_max']) ) . '"></div></div>';
 
-				if ($options['category_select'])
+				if (!empty($options['category_select']))
 					echo '<div class="field"><label>' . esc_html__( 'Category', 'rate-star-review' ) . '</label>' . wp_dropdown_categories('echo=0&name=reviewCategory' . '&hide_empty=0&class=ui+dropdown&selected=' . $category) . '</div>';
 
 				echo '<div class="field"><label>' . esc_html__( 'Title', 'rate-star-review' ) . '</label><input type="text" placeholder="' . esc_attr__( 'Review Heading', 'rate-star-review' ) . '" id="reviewTitle" value=""></div>';
@@ -1817,7 +1817,7 @@ For more details about using this plugin see <a href="admin.php?page=rate-star-r
 <?php wp_nonce_field( 'vwsec' ); ?>
 
 <h4>Review Post Types</h4>
-<input name="review_posts" type="text" id="review_posts" size="50" maxlength="200" value="<?php echo esc_attr( strtolower($options['review_posts'] ) ) ?>"/>
+<input name="review_posts" type="text" id="review_posts" size="50" maxlength="200" value="<?php echo esc_attr( strtolower($options['review_posts'] ?? '') ) ?>"/>
 <br>Post types that can be reviewed as comma separated values. Ex: post, page Default: <?php echo esc_attr( strtolower($optionsDefault['review_posts'] ) ) ?>
 <br>Should automatically show review AJAX box and previous reviews after content, on the post page (not on archive pages with multiple items).
 <br>Warning: Some plugins manage this from own integration settings: <a href="https://videosharevod.com">VideoShareVOD</a> (video), <a href="https://paidvideochat.com">PaidVideochat</a> (webcam), <a href="https://broadcastlivevideo.com">BroadcastLiveVideo</a> (channel), <a href="https://wordpress.org/plugins/picture-gallery/">Picture Gallery</a> (picture) and their posts don't need to be configured here.
@@ -1863,16 +1863,16 @@ For more details about using this plugin see <a href="admin.php?page=rate-star-r
 <br>When enabled, new and updated reviews are saved with pending status until approved from the Reviews admin section.
 
 <h4>Vote Post Types</h4>
-<input name="vote_posts" type="text" id="vote_posts" size="50" maxlength="200" value="<?php echo esc_attr( strtolower($options['vote_posts'] ) ) ?>"/>
+<input name="vote_posts" type="text" id="vote_posts" size="50" maxlength="200" value="<?php echo esc_attr( strtolower($options['vote_posts'] ?? '') ) ?>"/>
 <br>Post types where to show vote count and button, if enabled for post category (see setting below), with shortcode [videowhisper_vote] 
 <br>Ex: post, page, video, picture Default: <?php echo esc_attr( strtolower($optionsDefault['vote_posts'] ) ) ?>
 
 <h4>Voting Categories</h4>
-<input name="voting_categories" type="text" id="voting_categories" size="50" maxlength="200" value="<?php echo esc_attr( $options['voting_categories'] ) ?>"/> 
+<input name="voting_categories" type="text" id="voting_categories" size="50" maxlength="200" value="<?php echo esc_attr( $options['voting_categories'] ?? '' ) ?>"/>
 <br>Name of categories to enable voting for, as comma separated values.  Ex: Uncategorized, Test
 <?php
 
-			if ($options['voting_categories']) echo '<br>' . esc_html__( 'Category IDs for', 'rate-star-review' ) . ' "' . esc_html($options['voting_categories']) . '": ' . esc_html( wp_json_encode( self::categoryIDs($options['voting_categories']) ) );
+			if (!empty($options['voting_categories'])) echo '<br>' . esc_html__( 'Category IDs for', 'rate-star-review' ) . ' "' . esc_html($options['voting_categories']) . '": ' . esc_html( wp_json_encode( self::categoryIDs($options['voting_categories']) ) );
 ?>
 <h3>MicroPayments</h3>
 MicroPayments integration enables paid votes (users get charged to vote).

@@ -8,7 +8,7 @@ Tags: star rating, rating system, reviews, voting, testimonials
 Requires at least: 6.9
 Requires PHP: 8.2
 Tested up to: 7.2
-Stable tag: 1.8.0.1
+Stable tag: 1.8.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -127,6 +127,9 @@ Please report security bugs found in the source code of the undefined plugin thr
 
 
 == Changelog ==
+
+= 1.8.1 =
+* Fix PHP warnings when saved review, voting, or category selection settings are missing.
 
 = 1.8.0.1 =
 * Update the reviewed WordPress 7.2 compatibility metadata.
